@@ -87,3 +87,32 @@
     setTimeout(play, 900);
   }
 })();
+
+/* Extras: Bildschirm richtet sich auf, Film spielt, solange er zu sehen ist */
+(function () {
+  'use strict';
+  var box = document.getElementById('screen'), film = document.getElementById('screenFilm');
+  if (!box || !film) return;
+  var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var sparen = navigator.connection && navigator.connection.saveData;
+  if (!('IntersectionObserver' in window)) { box.classList.add('is-in'); return; }
+  var geladen = false, sichtbar = false;
+  film.addEventListener('playing', function () { box.classList.add('is-playing'); });
+  /* Ende: kurz stehen lassen, zum Startbild ueberblenden, dann von vorn (ohne sichtbaren Sprung) */
+  film.addEventListener('ended', function () {
+    setTimeout(function () {
+      box.classList.remove('is-playing');
+      setTimeout(function () { film.currentTime = 0; if (sichtbar) film.play().catch(function () {}); }, 700);
+    }, 2200);
+  });
+  new IntersectionObserver(function (e) {
+    var da = e[0].isIntersecting; sichtbar = da;
+    box.classList.toggle('is-in', da || box.classList.contains('is-in'));
+    if (ruhig || sparen) return;
+    if (da) {
+      if (!geladen) { geladen = true; film.src = 'demo/ofenbau/bilder/ofen-hero.mp4'; }
+      if (film.ended) { box.classList.remove('is-playing'); film.currentTime = 0; }
+      film.play().catch(function () {});
+    } else { film.pause(); }
+  }, { threshold: 0.45 }).observe(box);
+})();

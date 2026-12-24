@@ -169,3 +169,29 @@ details p b{color:var(--ink)}
 .legal p,.legal li{color:var(--muted);margin-bottom:.75rem}.legal ul{list-style:disc;padding-left:1.2em}
 .legal a{color:var(--green);font-weight:600;text-underline-offset:3px}.legal strong{color:var(--ink)}
 .legal{overflow-wrap:anywhere}
+
+/* Extras: der eine besondere Moment */
+.extras{background:var(--dark);color:#fff}
+.extras__grid{display:grid;gap:2.75rem;align-items:center}
+.extras .lead{color:var(--on-dark);margin-top:1.1rem;max-width:46ch}
+.extras__list{display:grid;gap:1.1rem;margin:1.9rem 0 1.6rem}
+.extras__list li{padding-left:1.35rem;border-left:3px solid var(--gold-l);color:var(--on-dark);line-height:1.5}
+.extras__list b{display:block;color:#fff;font-size:1.125rem}
+.extras__try{color:var(--on-dark)}.extras__try a{color:#fff;font-weight:700;text-underline-offset:4px;display:inline-block;padding:.6rem 0}
+.extras :focus-visible{outline-color:#fff}
+.screen{perspective:1400px}
+.screen__frame{border-radius:12px;overflow:hidden;background:#000;box-shadow:0 0 0 1px rgb(255 255 255/.16),0 40px 80px -30px rgb(0 0 0/.75);transform-origin:50% 60%}
+.screen__stage{position:relative;aspect-ratio:16/9}
+.screen__stage img,.screen__stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.screen__stage video{opacity:0;transition:opacity .5s}.screen.is-playing video{opacity:1}
+.screen figcaption{margin-top:.9rem;color:var(--on-dark);font-size:.9375rem}
+.js .screen__frame{transform:rotateX(14deg) rotateY(-12deg) scale(.94);transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.js .screen.is-in .screen__frame{transform:none}
+/* Unterschiede */
+.why__grid{display:grid;gap:2rem 2.5rem;counter-reset:w}
+.why__grid li{counter-increment:w;border-top:2px solid var(--green);padding-top:1.1rem}
+.why__grid li::before{content:"0" counter(w);display:block;color:var(--green);font-weight:800;font-size:.9375rem;letter-spacing:.04em;margin-bottom:.5rem}
+.why__grid p{color:var(--muted);margin-top:.45rem}
+@media (min-width:700px){.why__grid{grid-template-columns:1fr 1fr}}
+@media (min-width:980px){.extras__grid{grid-template-columns:minmax(0,10fr) minmax(0,11fr);gap:4.5rem}.why__grid{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion:reduce){.js .screen__frame{transform:none}}
