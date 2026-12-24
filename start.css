@@ -198,3 +198,11 @@ details p b{color:var(--ink)}
 
 .extras__try{margin-top:1.25rem;max-width:46ch}
 .extras__try a{display:inline;padding:0}.extras__try{line-height:1.75}
+
+/* Pflege im Preis-Kasten */
+.offer__after{grid-column:1/-1;border-top:1px solid var(--line);padding-top:1.75rem}
+.offer__after ul{display:grid;gap:1.1rem;margin:1.1rem 0 1.25rem}
+.offer__after li{color:var(--muted);line-height:1.5}
+.offer__after b{display:block;color:var(--ink);font-size:1.125rem;letter-spacing:-.01em}
+.offer .offer__after .note{margin-top:0;max-width:none}
+@media (min-width:760px){.offer__after ul{grid-template-columns:repeat(3,1fr);gap:2rem}}
