@@ -1,23 +1,29 @@
 <!DOCTYPE html>
-<html lang="de" class="no-js">
+<html lang="de" >
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Impressum · Ivan Gojic Webdesign</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#101421">
+<meta name="theme-color" content="#f4f1ea">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="styles.css">
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="start.css">
 </head>
 <body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
 <header class="nav" id="nav">
   <div class="wrap nav__in">
-    <a class="brand" href="index.html" aria-label="Ivan Gojic Webdesign, zur Startseite">
-      <span class="brand__mark" aria-hidden="true">IG</span>
-      <span class="brand__text">Ivan Gojic<small>Webdesign</small></span>
-    </a>
-    <a class="btn btn--primary btn--s" href="index.html#kontakt"><span class="nav__cta-long">Kostenlose Vorschau</span><span class="nav__cta-short">Vorschau</span></a>
+    <a class="brand" href="index.html">Ivan Gojic <span>Webdesign</span></a>
+    <nav class="nav__links" aria-label="Hauptnavigation">
+      <a href="index.html#stimmen">Kundenstimmen</a>
+      <a href="index.html#ablauf">Ablauf</a>
+      <a href="index.html#arbeiten">Arbeiten</a>
+      <a href="index.html#preis">Preis</a>
+      <a href="index.html#fragen">Fragen</a>
+    </nav>
+    <a class="btn btn--s" href="index.html#kontakt">Vorschau<span class="long">&nbsp;anfragen</span></a>
   </div>
 </header>
 <main class="wrap legal" id="main">
@@ -37,12 +43,7 @@
   <h2>Streitschlichtung</h2>
   <p>Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
 </main>
-<footer class="footer">
-  <div class="wrap footer__in">
-    <p>© <span id="year">2026</span> Ivan Gojic Webdesign · München</p>
-    <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
-  </div>
-</footer>
-<script src="script.js" defer></script>
+<footer class="footer"><div class="wrap footer__in"><p>© <span id="year">2026</span> Ivan Gojic Webdesign, München</p><nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav></div></footer>
+<script src="start.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,89 @@
+/* Startseite v3: kein Framework. Jahr, Linie unter der Kopfzeile, Vorher/Nachher. */
+(function () {
+  'use strict';
+
+  var y = document.getElementById('year');
+  if (y) y.textContent = String(new Date().getFullYear());
+
+  var nav = document.getElementById('nav');
+  var onScroll = function () { nav.classList.toggle('is-scrolled', window.scrollY > 8); };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* Vorher/Nachher: 100 = nur Vorher, 0 = nur Nachher */
+  var stage = document.getElementById('baStage');
+  var bVor = document.getElementById('baVor');
+  var bNach = document.getElementById('baNach');
+  if (!stage || !bVor || !bNach) return;
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var noanim = /[?&]noanim/.test(location.search); /* fuer Screenshots und Tests */
+  var pos = 100, raf = 0, touched = false;
+
+  var set = function (v) {
+    pos = Math.max(0, Math.min(100, v));
+    stage.style.setProperty('--pos', pos + '%');
+    /* Griff bleibt am Rand ganz sichtbar */
+    var w = stage.clientWidth, x = w * pos / 100, m = 30;
+    stage.style.setProperty('--shift', (Math.max(m, Math.min(w - m, x)) - x) + 'px');
+    bVor.setAttribute('aria-pressed', String(pos >= 99));
+    bNach.setAttribute('aria-pressed', String(pos <= 1));
+  };
+  var glide = function (to, dur) {
+    cancelAnimationFrame(raf);
+    if (reduce || noanim) { set(to); return; }
+    var from = pos, start = 0;
+    var tick = function (t) {
+      if (!start) start = t;
+      var p = Math.min(1, (t - start) / dur);
+      var e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; /* weich an, weich aus */
+      set(from + (to - from) * e);
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+  };
+
+  bVor.addEventListener('click', function () { touched = true; glide(100, 700); });
+  bNach.addEventListener('click', function () { touched = true; glide(0, 700); });
+
+  /* Ziehen: erst ab einer klaren Bewegung zur Seite, damit Scrollen am Handy nichts verstellt */
+  var down = null, dragging = false;
+  var toPos = function (ev) {
+    var r = stage.getBoundingClientRect();
+    return (ev.clientX - r.left) / r.width * 100;
+  };
+  stage.addEventListener('pointerdown', function (ev) {
+    if (ev.button) return;
+    down = { x: ev.clientX, y: ev.clientY, id: ev.pointerId };
+    dragging = ev.pointerType === 'mouse';
+    if (dragging) { touched = true; cancelAnimationFrame(raf); set(toPos(ev)); }
+  });
+  window.addEventListener('pointermove', function (ev) {
+    if (!down || ev.pointerId !== down.id) return;
+    if (!dragging) {
+      var dx = Math.abs(ev.clientX - down.x), dy = Math.abs(ev.clientY - down.y);
+      if (dx < 8 || dx < dy) return;
+      dragging = true; touched = true; cancelAnimationFrame(raf);
+    }
+    set(toPos(ev));
+  }, { passive: true });
+  var up = function () { down = null; dragging = false; };
+  window.addEventListener('pointerup', up);
+  window.addEventListener('pointercancel', up);
+
+  /* Der eine bewegte Moment: einmal von Vorher zu Nachher, sobald der Vergleich im Bild ist */
+  if (reduce) { set(50); return; }
+  if (noanim) { set(0); return; }
+  set(100);
+  var play = function () { if (!touched) glide(0, 1500); };
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      io.disconnect();
+      setTimeout(play, 900);
+    }, { threshold: 0.6 });
+    io.observe(stage);
+  } else {
+    setTimeout(play, 900);
+  }
+})();
