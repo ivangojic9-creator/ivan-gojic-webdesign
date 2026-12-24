@@ -5,6 +5,53 @@
   function $(s, r) { return (r || doc).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); }
 
+  /* Texte je Sprache. Die Seite gibt die Sprache über <html lang> vor. */
+  var TEXTE = {
+    de: {
+      fehlt: 'Bitte tragen Sie Namen und Telefonnummer ein.',
+      beispiel: 'Dies ist ein Beispiel. In der echten Website kommt Ihre Anfrage direkt beim Betrieb an.',
+      fragen: [
+        { f: 'Wie wollen Sie heizen?', a: [['taeglich', 'Im Winter fast jeden Tag'], ['abends', 'Eher abends und am Wochenende'], ['alt', 'Ich habe schon einen alten Kachelofen']] },
+        { f: 'Wie ist der Raum?', a: [['zimmer', 'Ein Wohnzimmer für sich'], ['offen', 'Offen, Küche und Wohnen gehen ineinander']] },
+        { f: 'Wie wichtig ist Ihnen der Blick ins Feuer?', a: [['feuer', 'Sehr wichtig, ich will viel Feuer sehen'], ['waerme', 'Die Wärme ist mir wichtiger']] }
+      ],
+      schritt: function (n) { return 'Frage ' + n + ' von 3'; },
+      vorschlag: 'Unser Vorschlag für Sie', zurueck: 'Eine Frage zurück',
+      kosten: 'Kosten', bauzeit: 'Bauzeit bei Ihnen', anfragen: 'Diesen Ofen anfragen', neu: 'Noch einmal von vorn',
+      san: 'Ihr alter Ofen muss meist nicht raus. Die Kacheln bleiben, innen bauen wir ihn neu auf. Danach heizt er sauber und braucht weniger Holz.',
+      durch: 'Ihr Raum ist offen. Dieser Kamin wärmt nach beiden Seiten, und Sie sehen das Feuer von der Küche und vom Essplatz aus.',
+      durchTag: ' Mit Speichersteinen hält er die Wärme auch über Nacht.',
+      kachel: 'Sie heizen oft. Der Kachelofen speichert die Wärme und hält den Raum bis zum nächsten Morgen warm.',
+      kachelFeuer: ' Durch die Scheibe sehen Sie das Feuer trotzdem.',
+      kachelOffen: ' Für einen offenen Raum planen wir ihn etwas größer.',
+      heizFeuer: 'Sie heizen vor allem abends. Der Heizkamin wird schnell warm und zeigt mit der großen Scheibe viel Feuer.',
+      heizWaerme: 'Sie heizen vor allem abends. Der Heizkamin wird schnell warm. Mit Speichersteinen hält er die Wärme auch länger.'
+    },
+    en: {
+      fehlt: 'Please enter your name and phone number.',
+      beispiel: 'This is an example. On the real website your enquiry goes straight to the business.',
+      fragen: [
+        { f: 'How do you want to heat?', a: [['taeglich', 'Almost every day in winter'], ['abends', 'Mostly evenings and weekends'], ['alt', 'I already have an old tiled stove']] },
+        { f: 'What is the room like?', a: [['zimmer', 'A separate living room'], ['offen', 'Open plan, kitchen and living room in one']] },
+        { f: 'How important is seeing the fire?', a: [['feuer', 'Very, I want to see a lot of fire'], ['waerme', 'The warmth matters more to me']] }
+      ],
+      schritt: function (n) { return 'Question ' + n + ' of 3'; },
+      vorschlag: 'Our suggestion for you', zurueck: 'Back one question',
+      kosten: 'Cost', bauzeit: 'Build time at your home', anfragen: 'Ask about this stove', neu: 'Start again',
+      san: 'Your old stove can usually stay. We keep the tiles and rebuild the inside. After that it burns cleanly and needs less wood.',
+      durch: 'Your room is open plan. This fireplace warms both sides, and you can see the fire from the kitchen and from the dining table.',
+      durchTag: ' With heat-storage stones it stays warm through the night as well.',
+      kachel: 'You heat often. A tiled stove stores the heat and keeps the room warm until the next morning.',
+      kachelFeuer: ' You can still see the fire through the glass door.',
+      kachelOffen: ' For an open-plan room we build it a little larger.',
+      heizFeuer: 'You heat mostly in the evenings. This fireplace warms up quickly, and the large window shows a lot of fire.',
+      heizWaerme: 'You heat mostly in the evenings. This fireplace warms up quickly. With heat-storage stones it holds the warmth for longer too.'
+    }
+  };
+  var T = TEXTE[(html.lang || 'de').slice(0, 2)] || TEXTE.de;
+  var skript = doc.currentScript || $('script[src$="app.js"]');
+  var FILM = new URL('bilder/ofen-hero.mp4', skript.src).href;
+
   /* Formular: sendet nichts */
   var form = $('#formular'), knopf = $('#senden'), meldung = $('#meldung');
   if (form && knopf) {
@@ -19,11 +66,11 @@
       meldung.classList.add('zeigen');
       if (!ok) {
         meldung.classList.add('fehler');
-        meldung.textContent = 'Bitte tragen Sie Namen und Telefonnummer ein.';
+        meldung.textContent = T.fehlt;
         return;
       }
       meldung.classList.remove('fehler');
-      meldung.textContent = 'Dies ist ein Beispiel. In der echten Website kommt Ihre Anfrage direkt beim Betrieb an.';
+      meldung.textContent = T.beispiel;
       form.reset();
     });
   }
@@ -66,13 +113,15 @@
         }
         function los() {
           if (aus || fertig || !bereit || !sichtbar || doc.hidden || !v.paused) return;
-          var p = v.play(); if (p && p.catch) p.catch(aufgeben);
+          if (!wache) wache = setTimeout(function () { if (!v.classList.contains('laeuft') && !doc.hidden && sichtbar) aufgeben(); }, 8000);
+          var p = v.play();
+          if (p && p.catch) p.catch(function (e) { if (!e || e.name !== 'AbortError') aufgeben(); });
         }
-        v.addEventListener('canplaythrough', function () { bereit = true; los(); });
+        v.addEventListener('canplay', function () { bereit = true; los(); });
+        setTimeout(function () { if (!v.classList.contains('laeuft') && !doc.hidden && sichtbar) aufgeben(); }, 12000);
         v.addEventListener('playing', function () { clearTimeout(wache); v.classList.add('laeuft'); });
         v.addEventListener('ended', function () { fertig = true; feuerZeigen(ENDE); });
         v.addEventListener('error', aufgeben);
-        wache = setTimeout(function () { if (!v.classList.contains('laeuft')) aufgeben(); }, 8000);
         if ('IntersectionObserver' in window) {
           new IntersectionObserver(function (es) {
             sichtbar = es[0].isIntersecting;
@@ -80,7 +129,7 @@
           }, { threshold: 0.25 }).observe(foto);
         } else { sichtbar = true; }
         doc.addEventListener('visibilitychange', function () { if (doc.hidden) { if (!fertig && !aus) v.pause(); } else los(); });
-        v.src = 'bilder/ofen-hero.mp4';
+        v.src = FILM;
         foto.insertBefore(v, feuer);
         v.load();
       };
@@ -91,19 +140,20 @@
 
   /* Einblenden, Zahlen hochzählen */
   var zeigbar = $$('[data-zeig]');
-  var zahlFmt = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+  var zahlFmt = function (n, tr) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, tr); };
   function zaehlen(dd) {
     if (ruhig || dd.dataset.fertig) return;
     dd.dataset.fertig = '1';
-    var ziel = dd.textContent, teile = ziel.match(/\d{1,3}(?:\.\d{3})+/g);
+    var ziel = dd.textContent, teile = ziel.match(/\d{1,3}(?:[.,]\d{3})+/g);
     if (!teile) return;
-    var werte = teile.map(function (x) { return parseInt(x.replace(/\./g, ''), 10); });
+    var tr = teile[0].indexOf(',') > -1 ? ',' : '.';
+    var werte = teile.map(function (x) { return parseInt(x.replace(/[.,]/g, ''), 10); });
     var start = null, dauer = 900;
     function schritt(ts) {
       if (start === null) start = ts;
       var p = Math.min(1, (ts - start) / dauer), e = 1 - Math.pow(1 - p, 3), i = 0;
-      dd.textContent = p >= 1 ? ziel : ziel.replace(/\d{1,3}(?:\.\d{3})+/g, function () {
-        var v = werte[i++]; return zahlFmt(Math.round(v * (0.5 + 0.5 * e) / 100) * 100);
+      dd.textContent = p >= 1 ? ziel : ziel.replace(/\d{1,3}(?:[.,]\d{3})+/g, function () {
+        var v = werte[i++]; return zahlFmt(Math.round(v * (0.5 + 0.5 * e) / 100) * 100, tr);
       });
       if (p < 1) requestAnimationFrame(schritt);
     }
@@ -149,11 +199,7 @@
   /* Ofen-Wahl */
   var wahl = $('#wahl'), innen = $('#wahl-innen');
   if (wahl && innen) {
-    var fragen = [
-      { f: 'Wie wollen Sie heizen?', a: [['taeglich', 'Im Winter fast jeden Tag'], ['abends', 'Eher abends und am Wochenende'], ['alt', 'Ich habe schon einen alten Kachelofen']] },
-      { f: 'Wie ist der Raum?', a: [['zimmer', 'Ein Wohnzimmer für sich'], ['offen', 'Offen, Küche und Wohnen gehen ineinander']] },
-      { f: 'Wie wichtig ist Ihnen der Blick ins Feuer?', a: [['feuer', 'Sehr wichtig, ich will viel Feuer sehen'], ['waerme', 'Die Wärme ist mir wichtiger']] }
-    ];
+    var fragen = T.fragen;
     var antw = [], daten = {};
     $$('.ofen').forEach(function (k) {
       var dds = $$('dd', k), img = $('img', k);
@@ -171,7 +217,7 @@
     }
     function frage(n, fokus) {
       innen.textContent = '';
-      kopf('Frage ' + (n + 1) + ' von 3', (n + 1) / 4);
+      kopf(T.schritt(n + 1), (n + 1) / 4);
       var h = el('h3', '', fragen[n].f); h.tabIndex = -1; innen.appendChild(h);
       var box = el('div', 'wahl-antworten' + (fragen[n].a.length === 2 ? ' zwei' : ''));
       fragen[n].a.forEach(function (a) {
@@ -184,40 +230,40 @@
       });
       innen.appendChild(box);
       if (n > 0) {
-        var z = el('button', 'wahl-zurueck', 'Eine Frage zurück'); z.type = 'button';
+        var z = el('button', 'wahl-zurueck', T.zurueck); z.type = 'button';
         z.addEventListener('click', function () { wechseln(function () { frage(n - 1, true); }); });
         innen.appendChild(z);
       }
       if (fokus) h.focus({ preventScroll: true });
     }
     function waehlen() {
-      if (antw[0] === 'alt') return ['ofen-san', 'Ihr alter Ofen muss meist nicht raus. Die Kacheln bleiben, innen bauen wir ihn neu auf. Danach heizt er sauber und braucht weniger Holz.'];
+      if (antw[0] === 'alt') return ['ofen-san', T.san];
       var tag = antw[0] === 'taeglich', offen = antw[1] === 'offen', feuer = antw[2] === 'feuer';
       var p = { k: (tag ? 2 : 0) + (offen ? 0 : 1) + (feuer ? 0 : 1), h: (tag ? 0 : 2) + (offen ? 0 : 1) + (feuer ? 1 : 0), d: (offen ? 2 : 0) + (feuer ? 1 : 0) + (tag ? 0 : 0.5) };
-      if (p.d > p.k && p.d > p.h) return ['ofen-durch', 'Ihr Raum ist offen. Dieser Kamin wärmt nach beiden Seiten, und Sie sehen das Feuer von der Küche und vom Essplatz aus.' + (tag ? ' Mit Speichersteinen hält er die Wärme auch über Nacht.' : '')];
-      if (p.k >= p.h) return ['ofen-kachel', 'Sie heizen oft. Der Kachelofen speichert die Wärme und hält den Raum bis zum nächsten Morgen warm.' + (feuer ? ' Durch die Scheibe sehen Sie das Feuer trotzdem.' : '') + (offen ? ' Für einen offenen Raum planen wir ihn etwas größer.' : '')];
-      return ['ofen-heiz', 'Sie heizen vor allem abends. Der Heizkamin wird schnell warm' + (feuer ? ' und zeigt mit der großen Scheibe viel Feuer.' : '. Mit Speichersteinen hält er die Wärme auch länger.')];
+      if (p.d > p.k && p.d > p.h) return ['ofen-durch', T.durch + (tag ? T.durchTag : '')];
+      if (p.k >= p.h) return ['ofen-kachel', T.kachel + (feuer ? T.kachelFeuer : '') + (offen ? T.kachelOffen : '')];
+      return ['ofen-heiz', feuer ? T.heizFeuer : T.heizWaerme];
     }
     function ergebnis() {
       var w = waehlen(), d0 = daten[w[0]], name = d0.name;
       innen.textContent = '';
-      kopf('Unser Vorschlag für Sie', 1);
+      kopf(T.vorschlag, 1);
       var box = el('div', 'wahl-ergebnis'), foto = new Image();
       foto.src = d0.src; foto.alt = d0.alt; foto.width = 800; foto.height = 533;
       box.appendChild(foto);
       var txt = el('div'), h = el('h3', '', name); h.tabIndex = -1; txt.appendChild(h);
       txt.appendChild(el('p', '', w[1]));
       var dl = el('dl');
-      [['Kosten', d0.preis], ['Bauzeit bei Ihnen', d0.zeit]].forEach(function (z) {
+      [[T.kosten, d0.preis], [T.bauzeit, d0.zeit]].forEach(function (z) {
         var d = el('div'); d.appendChild(el('dt', '', z[0])); d.appendChild(el('dd', '', z[1])); dl.appendChild(d);
       });
       txt.appendChild(dl);
-      var kn = el('div', 'knoepfe'), ja = el('a', 'btn btn-glut', 'Diesen Ofen anfragen'); ja.href = '#anfrage';
+      var kn = el('div', 'knoepfe'), ja = el('a', 'btn btn-glut', T.anfragen); ja.href = '#anfrage';
       ja.addEventListener('click', function () {
         var sel = doc.getElementById('f-was');
         if (sel) $$('option', sel).forEach(function (o) { if (o.textContent === name) sel.value = o.value; });
       });
-      var neu = el('button', 'btn btn-rand', 'Noch einmal von vorn'); neu.type = 'button';
+      var neu = el('button', 'btn btn-rand', T.neu); neu.type = 'button';
       neu.addEventListener('click', function () { antw = []; wechseln(function () { frage(0, true); }); });
       kn.appendChild(ja); kn.appendChild(neu); txt.appendChild(kn);
       box.appendChild(txt); innen.appendChild(box);

@@ -151,6 +151,7 @@ a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; 
 .preis-wert { grid-row: 1; grid-column: 2; }
 .preis-dauer { font-size: 15px; color: var(--hell-leise); }
 .preis-dauer::before { content: "Dauer ab Aufmaß: "; }
+:lang(en) .preis-dauer::before { content: "Time after measuring: "; }
 .hinweis { margin-top: 24px; max-width: 46em; font-size: 15px; color: var(--hell-leise); border-left: 2px solid var(--hell-leise); padding-left: 14px; }
 
 /* Überschlag Arbeitsplatte */
@@ -336,7 +337,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 .fuss-innen { display: grid; gap: 10px; }
 .fuss-marke { font-family: var(--serif); letter-spacing: 0.14em; text-transform: uppercase; color: var(--hell); }
 .fuss a { color: var(--hell); display: inline-block; padding: 12px 0; }
-.fuss-links { display: flex; gap: 24px; }
+.fuss-links { display: flex; flex-wrap: wrap; gap: 0 24px; }
 
 /* Leiste unten am Handy */
 .leiste {
@@ -377,7 +378,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
   .preis-zeile > span:first-child { display: block; }
   .preis-wert { grid-row: auto; grid-column: auto; }
   .preis-dauer { grid-column: auto; font-size: 16px; }
-  .preis-dauer::before { content: none; }
+  .preis-dauer::before, :lang(en) .preis-dauer::before { content: none; }
 
   .stein-ansicht { margin-top: 52px; }
   .steine { grid-template-columns: repeat(3, 1fr); column-gap: 48px; }

@@ -1,9 +1,32 @@
 // Steinwerk Lechrain (Konzept). Es werden keine Daten gesendet oder gespeichert.
+// Nothing is sent or stored. Shared by the German and the English page.
 (function () {
   var d = document, root = d.documentElement;
   var bewegt = root.classList.contains('bewegt');
   function $(id) { return d.getElementById(id); }
-  function euro(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  /* Texte je Sprache. Die deutsche Seite ist der Standard. */
+  var TX = root.lang === 'en' ? {
+    punkt: ',',
+    spanne: function (a, b) { return '€' + a + ' to €' + b; },
+    meter: function (m) { return m + (m === 1 ? ' metre' : ' metres'); },
+    faktor: { 'granite': 1, 'Jura limestone': 0.9, 'marble': 1.25, 'quartzite': 1.4 },
+    nachricht: function (m, stein, aus, spanne) {
+      return 'Worktop, about ' + m + ', ' + stein + ', ' + (aus === 1 ? '1 cut-out' : aus + ' cut-outs') +
+        '. Estimate from the website: ' + spanne + '.';
+    },
+    platte: function (name) { return 'Sample slab in ' + (name.indexOf('Jura') === 0 ? name : name.charAt(0).toLowerCase() + name.slice(1)) + '. Turn it with a finger, the mouse or the arrow keys.'; }
+  } : {
+    punkt: '.',
+    spanne: function (a, b) { return a + ' bis ' + b + ' €'; },
+    meter: function (m) { return String(m).replace('.', ',') + ' Meter'; },
+    faktor: { 'Granit': 1, 'Jura-Kalkstein': 0.9, 'Marmor': 1.25, 'Quarzit': 1.4 },
+    nachricht: function (m, stein, aus, spanne) {
+      return 'Arbeitsplatte, etwa ' + m + ', ' + stein + ', ' + (aus === 1 ? '1 Ausschnitt' : aus + ' Ausschnitte') +
+        '. Überschlag von der Website: ' + spanne + '.';
+    },
+    platte: function (name) { return 'Musterplatte aus ' + name + '. Mit Finger, Maus oder den Pfeiltasten drehen.'; }
+  };
+  function euro(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, TX.punkt); }
 
   /* 1 · Beispiel-Formular */
   var form = $('formular'), ok = $('bestaetigung'), fehler = $('fehler');
@@ -25,7 +48,7 @@
   /* 2 · Überschlag Arbeitsplatte (Beispielwerte, passend zur Tabelle) */
   var laenge = $('r-laenge');
   if (laenge) {
-    var FAKTOR = { 'Granit': 1, 'Jura-Kalkstein': 0.9, 'Marmor': 1.25, 'Quarzit': 1.4 };
+    var FAKTOR = TX.faktor;
     var aus = 2, ergebnis = $('r-ergebnis'), text = '';
     var rechne = function () {
       var m = parseFloat(laenge.value);
@@ -33,15 +56,13 @@
       var f = FAKTOR[stein];
       var von = Math.round((m * 550 * f + aus * 300) / 50) * 50;
       var bis = Math.round((m * 1050 * f + aus * 650) / 50) * 50;
-      var mText = String(m).replace('.', ',') + ' Meter';
+      var mText = TX.meter(m), spanne = TX.spanne(euro(von), euro(bis));
       $('r-laenge-wert').textContent = mText;
       $('r-aus').textContent = aus;
       $('r-minus').disabled = aus <= 0;
       $('r-plus').disabled = aus >= 4;
-      ergebnis.textContent = euro(von) + ' bis ' + euro(bis) + ' €';
-      text = 'Arbeitsplatte, etwa ' + mText + ', ' + stein + ', ' +
-        (aus === 1 ? '1 Ausschnitt' : aus + ' Ausschnitte') +
-        '. Überschlag von der Website: ' + euro(von) + ' bis ' + euro(bis) + ' €.';
+      ergebnis.textContent = spanne;
+      text = TX.nachricht(mText, stein, aus, spanne);
     };
     laenge.addEventListener('input', rechne);
     [].forEach.call(d.querySelectorAll('input[name="r-stein"]'), function (r) { r.addEventListener('change', rechne); });
@@ -50,7 +71,7 @@
     $('r-weiter').addEventListener('click', function () {
       if (!form) return;
       form.hidden = false; ok.hidden = true;
-      form.elements.thema.value = 'Küchenarbeitsplatte';
+      form.elements.thema.selectedIndex = 0;
       form.elements.nachricht.value = text;
       $('uebernommen').hidden = false;
     });
@@ -134,7 +155,7 @@
       };
       var name = karte.getAttribute('data-name');
       $('flaeche').textContent = name + ', ' + karte.getAttribute('data-flaeche');
-      buehne.setAttribute('aria-label', 'Musterplatte aus ' + name + '. Mit Finger, Maus oder den Pfeiltasten drehen.');
+      buehne.setAttribute('aria-label', TX.platte(name));
       if (bewegt) { buehne.classList.add('wechsel'); setTimeout(setze, 200); } else { setze(); }
     };
     [].forEach.call(knoepfe, function (k) { k.addEventListener('click', function () { waehle(k.getAttribute('data-stein')); }); });
@@ -145,14 +166,14 @@
   if (bewegt) {
     [].forEach.call(d.querySelectorAll('.schritte li'), function (li) { li.classList.add('zeig'); });
     var zaehle = function (el) {
-      var ziel = el.textContent, zahlen = ziel.match(/[\d.]+/g);
+      var ziel = el.textContent, zahlen = ziel.match(/\d[\d.,]*/g);
       if (!zahlen) return;
-      zahlen = zahlen.map(function (z) { return parseInt(z.replace(/\./g, ''), 10); });
+      zahlen = zahlen.map(function (z) { return parseInt(z.replace(/\D/g, ''), 10); });
       var start = 0, dauer = 750;
       var schritt = function (t) {
         if (!start) start = t;
         var p = Math.min(1, (t - start) / dauer), q = 1 - Math.pow(1 - p, 3), i = 0;
-        el.textContent = p === 1 ? ziel : ziel.replace(/[\d.]+/g, function () { return euro(zahlen[i++] * q); });
+        el.textContent = p === 1 ? ziel : ziel.replace(/\d[\d.,]*/g, function () { return euro(zahlen[i++] * q); });
         if (p < 1) requestAnimationFrame(schritt);
       };
       requestAnimationFrame(schritt);

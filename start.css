@@ -206,3 +206,11 @@ details p b{color:var(--ink)}
 .offer__after b{display:block;color:var(--ink);font-size:1.125rem;letter-spacing:-.01em}
 .offer .offer__after .note{margin-top:0;max-width:none}
 @media (min-width:760px){.offer__after ul{grid-template-columns:repeat(3,1fr);gap:2rem}}
+
+/* Waehrung waehlen (englische Seite) */
+.cur{display:inline-grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:1.25rem;padding:4px;background:#e6e1d5;border-radius:12px}
+.cur[hidden]{display:none}
+.cur button{font:700 .9375rem/1 var(--font);min-height:44px;padding:0 1rem;border:0;border-radius:9px;background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap}
+.cur button:hover{color:var(--ink)}
+.cur button[aria-pressed="true"]{background:var(--green);color:#fff}
+.cur+.amount{margin-top:1rem}

@@ -116,3 +116,29 @@
     } else { film.pause(); }
   }, { threshold: 0.45 }).observe(box);
 })();
+
+/* Waehrung waehlen: Pfund, Dollar oder Euro (nur auf der englischen Seite vorhanden) */
+(function () {
+  'use strict';
+  var box = document.getElementById('cur');
+  if (!box) return;
+  var felder = document.querySelectorAll('[data-cur]'), knoepfe = box.querySelectorAll('button');
+  var setze = function (w, merken) {
+    for (var i = 0; i < felder.length; i++) felder[i].textContent = felder[i].getAttribute('data-' + w);
+    for (var k = 0; k < knoepfe.length; k++) knoepfe[k].setAttribute('aria-pressed', String(knoepfe[k].getAttribute('data-set') === w));
+    if (merken) { try { localStorage.setItem('waehrung', w); } catch (e) {} }
+  };
+  var start = null;
+  try { start = localStorage.getItem('waehrung'); } catch (e) {}
+  if (!/^(gbp|usd|eur)$/.test(start || '')) {
+    var zone = '';
+    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    start = /^America\//.test(zone) ? 'usd' : (zone === 'Europe/London' || zone === 'Europe/Belfast') ? 'gbp' : /^Europe\//.test(zone) ? 'eur' : 'gbp';
+  }
+  box.hidden = false;
+  setze(start, false);
+  box.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button');
+    if (b) setze(b.getAttribute('data-set'), true);
+  });
+})();
