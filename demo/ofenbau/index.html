@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ofenbau Brandmoser · Kachelöfen und Kamine im Chiemgau (Konzept)</title>
+<meta name="description" content="Konzept-Website für einen erfundenen Ofenbauer. Gestaltet von Ivan Gojic Webdesign.">
+<meta name="theme-color" content="#1f1a17">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f1a17'/%3E%3Cpath d='M16 6c1 5 6 7 6 12a6 6 0 0 1-12 0c0-3 2-4 3-6 1 2 2 2 3 2 0-3-1-5 0-8z' fill='%23e08a4f'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="bilder/ofen-hero-start.webp" fetchpriority="high">
+<script>document.documentElement.className="js";</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<p class="konzept">Konzept von <a href="https://ivangojic.com/ivan-gojic-webdesign/">Ivan Gojic Webdesign</a>. Der Betrieb ist erfunden, die Fotos sind Beispielbilder.</p>
+
+<header class="kopf">
+  <div class="wrap kopf-in">
+    <a class="marke" href="#start" aria-label="Ofenbau Brandmoser, zum Seitenanfang">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 3c1.2 6.5 8 9 8 16a8 8 0 0 1-16 0c0-4 2.600-5.500 4-8 1 2.500 2.500 3 4 3 0-4-1.300-6.500 0-11z" fill="currentColor"/></svg>
+      <span><b>Ofenbau Brandmoser</b><small>Meisterbetrieb im Chiemgau</small></span>
+    </a>
+    <nav class="nav" aria-label="Seitenbereiche">
+      <a href="#oefen">Öfen und Preise</a>
+      <a href="#ablauf">Ablauf</a>
+      <a href="#fragen">Fragen</a>
+      <a href="#anfrage">Anfrage</a>
+    </nav>
+    <a class="tel" href="tel:+491234567890">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.600 10.800a15.100 15.100 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.250c1.100.370 2.300.570 3.600.570a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.300.200 2.500.570 3.600a1 1 0 0 1-.250 1z" fill="currentColor"/></svg>
+      <span>01234 567890</span>
+    </a>
+  </div>
+</header>
+
+<main id="start">
+
+<section class="hero" id="hero">
+  <div class="hero-foto">
+    <img class="hero-bild" id="hero-bild" src="bilder/ofen-hero-start.webp" width="1280" height="720" fetchpriority="high"
+         alt="Cremefarbener Kachelofen mit Sitzbank in einem hellen Wohnzimmer, im Ofen brennt Feuer">
+    <div class="feuer" id="feuer" aria-hidden="true"><i class="raum"></i><i class="glut g1"></i><i class="glut g2"></i></div>
+  </div>
+  <div class="funken" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="wrap hero-text">
+    <h1>Kachelöfen und Kamine, von Hand gebaut.</h1>
+    <p class="lead">Wir planen und bauen Ihren Ofen passend zu Ihrem Haus. Sie bekommen einen festen Preis, bevor wir anfangen.</p>
+    <div class="knoepfe">
+      <a class="btn btn-glut" href="#anfrage">Kostenlose Beratung anfragen</a>
+      <a class="btn btn-rand" href="tel:+491234567890">Anrufen: 01234 567890</a>
+    </div>
+    <ul class="fakten">
+      <li><b>Seit 1994</b> Meisterbetrieb</li>
+      <li><b>Beratung bei Ihnen zu Hause</b> kostenlos</li>
+      <li><b>Bis 60 km</b> rund um den Chiemsee</li>
+    </ul>
+  </div>
+</section>
+
+<section class="bereich" id="oefen">
+  <div class="wrap">
+    <div class="titel" data-zeig>
+      <h2>Welcher Ofen passt zu Ihrem Haus?</h2>
+      <p>Vier Öfen, die wir oft bauen. Mit Preis und Bauzeit, damit Sie wissen, womit Sie rechnen können.</p>
+      <p class="hinweis">Preise und Zeiten sind Beispielwerte. Sie gelten für den fertigen Ofen mit Einbau.</p>
+    </div>
+
+    <div class="wahl" id="wahl" hidden data-zeig>
+      <p class="wahl-titel">Drei kurze Fragen, dann haben Sie einen Vorschlag.</p>
+      <div class="wahl-innen" id="wahl-innen" aria-live="polite"></div>
+    </div>
+
+    <h3 class="zwischen" id="alle-oefen">Alle vier Öfen im Überblick</h3>
+
+    <article id="ofen-kachel" data-zeig class="ofen">
+      <div class="ofen-karte">
+      <div class="ofen-bild"><img src="bilder/ofen-wohnzimmer-800.webp" srcset="bilder/ofen-wohnzimmer-800.webp 800w, bilder/ofen-wohnzimmer.webp 1600w" sizes="(min-width: 900px) 58vw, 100vw" width="1600" height="1067" loading="lazy" alt="Kachelofen mit Holzbank und Holzfach im Wohnzimmer"></div>
+      <div class="ofen-text">
+        <h3>Kachelofen mit Sitzbank</h3>
+        <p>Er speichert die Wärme und gibt sie viele Stunden lang ab. Gut, wenn Sie im Winter jeden Tag heizen wollen.</p>
+        <dl>
+          <div><dt>Kosten</dt><dd>14.000 bis 22.000 €</dd></div>
+          <div><dt>Bauzeit bei Ihnen</dt><dd>6 bis 9 Arbeitstage</dd></div>
+          <div><dt>Wärme</dt><dd>hält 8 bis 12 Stunden</dd></div>
+        </dl>
+      </div>
+    </div>
+    </article>
+
+    <article id="ofen-heiz" data-zeig class="ofen ofen-um">
+      <div class="ofen-karte">
+      <div class="ofen-bild"><img src="bilder/ofen-modern-800.webp" srcset="bilder/ofen-modern-800.webp 800w, bilder/ofen-modern.webp 1600w" sizes="(min-width: 900px) 58vw, 100vw" width="1600" height="1067" loading="lazy" alt="Verputzter Heizkamin mit großer Scheibe und Steinbank am Abend"></div>
+      <div class="ofen-text">
+        <h3>Verputzter Heizkamin</h3>
+        <p>Große Scheibe, schlichte Form. Gut, wenn Sie das Feuer sehen wollen und es abends schnell warm sein soll.</p>
+        <dl>
+          <div><dt>Kosten</dt><dd>9.000 bis 16.000 €</dd></div>
+          <div><dt>Bauzeit bei Ihnen</dt><dd>4 bis 6 Arbeitstage</dd></div>
+          <div><dt>Wärme</dt><dd>schnell da, hält 3 bis 5 Stunden</dd></div>
+        </dl>
+      </div>
+    </div>
+    </article>
+
+    <article id="ofen-durch" data-zeig class="ofen">
+      <div class="ofen-karte">
+      <div class="ofen-bild"><img src="bilder/ofen-tunnel-800.webp" srcset="bilder/ofen-tunnel-800.webp 800w, bilder/ofen-tunnel.webp 1600w" sizes="(min-width: 900px) 58vw, 100vw" width="1600" height="1067" loading="lazy" alt="Kamin mit Durchsicht zwischen Essplatz und Küche"></div>
+      <div class="ofen-text">
+        <h3>Kamin mit Durchsicht</h3>
+        <p>Das Feuer ist von zwei Seiten zu sehen. Gut für offene Räume, zum Beispiel zwischen Küche und Essplatz.</p>
+        <dl>
+          <div><dt>Kosten</dt><dd>12.000 bis 19.000 €</dd></div>
+          <div><dt>Bauzeit bei Ihnen</dt><dd>5 bis 8 Arbeitstage</dd></div>
+          <div><dt>Wärme</dt><dd>für zwei Räume gleichzeitig</dd></div>
+        </dl>
+      </div>
+    </div>
+    </article>
+
+    <article id="ofen-san" data-zeig class="ofen ofen-um">
+      <div class="ofen-karte">
+      <div class="ofen-bild"><img src="bilder/ofen-stube-800.webp" srcset="bilder/ofen-stube-800.webp 800w, bilder/ofen-stube.webp 1600w" sizes="(min-width: 900px) 58vw, 100vw" width="1600" height="1067" loading="lazy" alt="Grüner Kachelofen in einer alten Holzstube"></div>
+      <div class="ofen-text">
+        <h3>Alten Kachelofen sanieren</h3>
+        <p>Die Kacheln bleiben, innen wird alles neu. Gut, wenn Ihr Ofen schlecht zieht, raucht oder die neuen Abgaswerte nicht mehr schafft.</p>
+        <dl>
+          <div><dt>Kosten</dt><dd>4.500 bis 9.000 €</dd></div>
+          <div><dt>Bauzeit bei Ihnen</dt><dd>2 bis 4 Arbeitstage</dd></div>
+          <div><dt>Wärme</dt><dd>meist mehr als vorher, bei weniger Holz</dd></div>
+        </dl>
+      </div>
+    </div>
+    </article>
+
+    <p class="weiter">Sie wissen noch nicht, welcher Ofen der richtige ist? Das klären wir bei der Beratung. <a href="#anfrage">Termin anfragen</a></p>
+  </div>
+</section>
+
+<section class="meister" aria-label="Ein Wort vom Meister">
+  <div class="wrap meister-in" data-zeig>
+    <blockquote>
+      <p>Ein Ofen steht dreißig Jahre und länger. Darum nehme ich mir beim ersten Besuch Zeit. Und wenn der kleinere Ofen für Ihr Haus reicht, dann sage ich Ihnen das auch.</p>
+    </blockquote>
+    <p class="unterschrift" aria-hidden="true">Georg Brandmoser</p>
+    <p class="meister-wer">Georg Brandmoser, Ofenbaumeister. Baut seit 1994 Öfen im Chiemgau.</p>
+  </div>
+</section>
+
+<section class="bereich dunkel" id="ablauf">
+  <div class="wrap ablauf">
+    <div class="ablauf-bild" data-zeig>
+      <img src="bilder/ofen-haende-800.webp" srcset="bilder/ofen-haende-800.webp 800w, bilder/ofen-haende.webp 1600w" sizes="(min-width: 900px) 42vw, 100vw" width="1600" height="1067" loading="lazy" alt="Eine Kachel wird von Hand in den Ofen gesetzt">
+    </div>
+    <div>
+      <h2>Vom ersten Anruf bis zum ersten Feuer</h2>
+      <p class="sub">Meistens vergehen 8 bis 12 Wochen. Davon sind wir nur etwa eine Woche bei Ihnen im Haus.</p>
+      <ol class="schritte" data-zeig>
+        <li><h3>Beratung bei Ihnen zu Hause</h3><p>Wir schauen uns Raum und Schornstein an und hören, was Sie sich wünschen. Das dauert etwa eine Stunde und kostet nichts. Den Meterstab bringen wir mit.</p></li>
+        <li><h3>Zeichnung und fester Preis</h3><p>Nach etwa einer Woche bekommen Sie eine Zeichnung und ein Angebot. Der Preis darin gilt.</p></li>
+        <li><h3>Absprache mit dem Schornsteinfeger</h3><p>Wir klären vor dem Bau alles mit Ihrem Schornsteinfeger. Sie müssen sich darum nicht kümmern.</p></li>
+        <li><h3>Bau und erstes Feuer</h3><p>Wir decken Boden und Möbel ab und bauen den Ofen in 4 bis 9 Arbeitstagen. Zum Schluss heizen wir gemeinsam an und zeigen Ihnen, wie viel Holz Ihr Ofen wirklich braucht.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="bereich" id="fragen">
+  <div class="wrap fragen">
+    <div class="fragen-kopf" data-zeig>
+      <h2>Was Kunden uns zuerst fragen</h2>
+      <img src="bilder/ofen-detail-800.webp" srcset="bilder/ofen-detail-800.webp 800w, bilder/ofen-detail.webp 1600w" sizes="(min-width: 900px) 36vw, 100vw" width="1600" height="1067" loading="lazy" alt="Grüne Ofenkacheln und gusseiserne Ofentür aus der Nähe">
+    </div>
+    <div class="faq" data-zeig>
+      <details open>
+        <summary>Was kostet ein Ofen ungefähr?</summary>
+        <p>Die meisten unserer Öfen kosten zwischen 9.000 und 22.000 €. Eine Sanierung beginnt bei etwa 4.500 €. Im Preis sind Planung, Material, Einbau und die Absprache mit dem Schornsteinfeger enthalten. Den genauen Preis nennen wir Ihnen nach der Beratung im Angebot.</p>
+      </details>
+      <details>
+        <summary>Wie lange dauert es, bis der Ofen steht?</summary>
+        <p>Vom ersten Gespräch bis zum fertigen Ofen sind es meist 8 bis 12 Wochen. Der Bau bei Ihnen dauert 4 bis 9 Arbeitstage. Wenn der Ofen zum Winter fertig sein soll, melden Sie sich am besten bis zum Sommer.</p>
+      </details>
+      <details>
+        <summary>Brauche ich die Zustimmung vom Schornsteinfeger?</summary>
+        <p>Ja. Jeder neue Ofen muss vom Schornsteinfeger abgenommen werden, bevor Sie ihn heizen dürfen. Wir sprechen vor dem Bau mit ihm und sind bei der Abnahme dabei.</p>
+      </details>
+      <details>
+        <summary>Geht das auch in meinem Haus?</summary>
+        <p>Fast immer. Wichtig sind der Schornstein, die Tragkraft vom Boden und die Luftzufuhr. Das prüfen wir bei der Beratung. Fehlt ein Schornstein, kann oft einer außen am Haus angebaut werden.</p>
+      </details>
+      <details>
+        <summary>Sanieren Sie auch alte Öfen?</summary>
+        <p>Ja, das machen wir oft. Meist bleiben die Kacheln und der Ofen bekommt innen einen neuen Heizeinsatz. Danach hält er die heutigen Abgaswerte ein und braucht weniger Holz.</p>
+      </details>
+      <details>
+        <summary>Macht der Bau viel Schmutz?</summary>
+        <p>Weniger, als die meisten denken. Wir decken Boden und Möbel ab, schneiden Steine draußen zu und saugen jeden Abend. Den Raum können Sie abends meist nutzen.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="bereich dunkel anfrage" id="anfrage">
+  <div class="wrap anfrage-in">
+    <div data-zeig>
+      <h2>Kostenlose Beratung anfragen</h2>
+      <p class="sub">Am schnellsten geht es am Telefon. Oder Sie schreiben uns kurz, dann rufen wir Sie innerhalb von zwei Werktagen zurück.</p>
+      <a class="btn btn-glut btn-gross" href="tel:+491234567890">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6.600 10.800a15.100 15.100 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.250c1.100.370 2.300.570 3.600.570a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.300.200 2.500.570 3.600a1 1 0 0 1-.250 1z" fill="currentColor"/></svg>
+        01234 567890
+      </a>
+      <p class="zeiten">Meist geht der Chef selbst ans Telefon. Ist er auf der Baustelle, ruft er am selben Abend zurück.<br><br>Montag bis Freitag, 7.30 bis 17 Uhr<br>Musterstraße 1, 12345 Musterdorf</p>
+    </div>
+
+    <form class="formular" id="formular" novalidate data-zeig>
+      <div class="feld">
+        <label for="f-name">Ihr Name</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div class="feld">
+        <label for="f-tel">Telefon</label>
+        <input id="f-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required>
+      </div>
+      <div class="feld">
+        <label for="f-was">Worum geht es?</label>
+        <select id="f-was" name="was">
+          <option>Ich weiß es noch nicht</option>
+          <option>Kachelofen mit Sitzbank</option>
+          <option>Verputzter Heizkamin</option>
+          <option>Kamin mit Durchsicht</option>
+          <option>Alten Kachelofen sanieren</option>
+        </select>
+      </div>
+      <div class="feld">
+        <label for="f-text">Nachricht <span>(wenn Sie möchten)</span></label>
+        <textarea id="f-text" name="nachricht" rows="3"></textarea>
+      </div>
+      <button class="btn btn-glut btn-voll" type="button" id="senden">Rückruf anfragen</button>
+      <p class="meldung" id="meldung" role="status" aria-live="polite"></p>
+      <noscript><p class="meldung zeigen">Dies ist ein Beispiel. In der echten Website kommt Ihre Anfrage direkt beim Betrieb an.</p></noscript>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss-in">
+    <p><b>Ofenbau Brandmoser</b><br>Musterstraße 1, 12345 Musterdorf<br><a href="tel:+491234567890">01234 567890</a></p>
+    <p class="fuss-links"><a href="https://ivangojic.com/ivan-gojic-webdesign/impressum.html">Impressum</a><a href="https://ivangojic.com/ivan-gojic-webdesign/datenschutz.html">Datenschutz</a></p>
+    <p class="fuss-konzept">Konzept von <a href="https://ivangojic.com/ivan-gojic-webdesign/">Ivan Gojic Webdesign</a>. Der Betrieb ist erfunden, die Fotos sind Beispielbilder.</p>
+  </div>
+</footer>
+
+<div class="leiste" aria-label="Schnellkontakt">
+  <a href="tel:+491234567890">Anrufen</a>
+  <a class="leiste-glut" href="#anfrage">Anfrage</a>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
