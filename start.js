@@ -110,7 +110,7 @@
     box.classList.toggle('is-in', da || box.classList.contains('is-in'));
     if (ruhig || sparen) return;
     if (da) {
-      if (!geladen) { geladen = true; film.src = 'demo/ofenbau/bilder/ofen-hero.mp4'; }
+      if (!geladen) { geladen = true; film.src = film.getAttribute('data-src'); }
       if (film.ended) { box.classList.remove('is-playing'); film.currentTime = 0; }
       film.play().catch(function () {});
     } else { film.pause(); }
