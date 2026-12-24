@@ -195,3 +195,8 @@ details p b{color:var(--ink)}
 @media (min-width:700px){.why__grid{grid-template-columns:1fr 1fr}}
 @media (min-width:980px){.extras__grid{grid-template-columns:minmax(0,10fr) minmax(0,11fr);gap:4.5rem}.why__grid{grid-template-columns:repeat(4,1fr)}}
 @media (prefers-reduced-motion:reduce){.js .screen__frame{transform:none}}
+
+.extras__try{margin-top:1.25rem;max-width:46ch}
+.why{padding-block:clamp(2.75rem,2rem + 3vw,5rem)}.why .head{margin-bottom:1.75rem}
+@media (min-width:980px){.why__grid{grid-template-columns:repeat(3,1fr)}}
+.extras__try a{display:inline;padding:0}.extras__try{line-height:1.75}
