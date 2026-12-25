@@ -214,3 +214,6 @@ details p b{color:var(--ink)}
 .cur button:hover{color:var(--ink)}
 .cur button[aria-pressed="true"]{background:var(--green);color:#fff}
 .cur+.amount{margin-top:1rem}
+
+.intro-price{margin:.25rem 0 1.5rem;padding:.8rem 1rem;border-left:4px solid var(--green);background:rgba(28,90,67,.08);border-radius:0 10px 10px 0;line-height:1.45;max-width:34ch}
+.intro-price b{display:block}
