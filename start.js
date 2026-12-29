@@ -123,11 +123,23 @@
   var box = document.getElementById('cur');
   if (!box) return;
   var felder = document.querySelectorAll('[data-cur]'), knoepfe = box.querySelectorAll('button');
+  var art = '', waehrung = 'gbp', zahl = document.getElementById('zahl-en');
   var setze = function (w, merken) {
-    for (var i = 0; i < felder.length; i++) felder[i].textContent = felder[i].getAttribute('data-' + w);
+    waehrung = w;
+    for (var i = 0; i < felder.length; i++) felder[i].textContent = felder[i].getAttribute('data-' + w + art) || felder[i].getAttribute('data-' + w);
     for (var k = 0; k < knoepfe.length; k++) knoepfe[k].setAttribute('aria-pressed', String(knoepfe[k].getAttribute('data-set') === w));
     if (merken) { try { localStorage.setItem('waehrung', w); } catch (e) {} }
   };
+  if (zahl) {
+    zahl.hidden = false;
+    zahl.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button'), alle = zahl.querySelectorAll('button');
+      if (!b) return;
+      art = b.getAttribute('data-set') === 'raten' ? '-r' : '';
+      for (var k = 0; k < alle.length; k++) alle[k].setAttribute('aria-pressed', String(alle[k] === b));
+      setze(waehrung, false);
+    });
+  }
   var start = null;
   try { start = localStorage.getItem('waehrung'); } catch (e) {}
   if (!/^(gbp|usd|eur)$/.test(start || '')) {

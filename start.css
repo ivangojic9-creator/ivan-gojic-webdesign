@@ -215,6 +215,8 @@ details p b{color:var(--ink)}
 .cur button[aria-pressed="true"]{background:var(--green);color:#fff}
 .cur+.amount{margin-top:1rem}
 .cur.zahl{grid-template-columns:repeat(2,1fr)}
+.cur+.cur{margin-top:.6rem;display:grid;width:max-content}
+.cur+.cur[hidden]{display:none}
 .zahl-text{margin:-.75rem 0 1.5rem;max-width:36ch;line-height:1.5;min-height:6em}
 @media (min-width:760px){.zahl-text{min-height:4.5em}}
 
