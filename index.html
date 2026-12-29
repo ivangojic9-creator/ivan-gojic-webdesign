@@ -172,11 +172,17 @@
     <div class="offer">
       <div class="offer__main">
         <h2>Ein Preis für die ganze Website</h2>
-        <p class="amount">990 €<small>einmalig, zzgl. MwSt.</small></p>
-        <p class="intro-price"><b>Einführungspreis für meine ersten 10 Kunden.</b> Noch 10 von 10 Plätzen frei. Danach kostet die Website 1.490 €.</p>
+        <div class="cur zahl" id="zahl" role="group" aria-label="Zahlungsart wählen" hidden>
+          <button type="button" data-set="einmal" aria-pressed="true">Einmal zahlen</button>
+          <button type="button" data-set="raten" aria-pressed="false">In 12 Raten</button>
+        </div>
+        <p class="amount"><span data-zahl data-einmal="990&nbsp;€" data-raten="90&nbsp;€">990&nbsp;€</span><small><span data-zahl data-einmal="einmalig, zzgl. MwSt." data-raten="im Monat, 12 Mal, zzgl. MwSt.">einmalig, zzgl. MwSt.</span></small></p>
+        <p class="zahl-text" aria-live="polite"><span data-zahl data-einmal="Sie zahlen einmal, und die Website gehört Ihnen. Danach kommt nichts mehr dazu." data-raten="Zusammen 1.080&nbsp;€, also 90&nbsp;€ mehr als auf einmal. Die erste Rate zahlen Sie zum Start. Nach der zwölften zahlen Sie nichts mehr, und die Website gehört Ihnen. Es ist kein Abo.">Sie zahlen einmal, und die Website gehört Ihnen. Danach kommt nichts mehr dazu.</span></p>
+        <noscript><p class="note">Auch in 12 Raten möglich: 90&nbsp;€ im Monat, zusammen 1.080&nbsp;€. Danach gehört die Website Ihnen.</p></noscript>
+        <p class="intro-price"><b>Einführungspreis für meine ersten 10 Kunden.</b> Noch 10 von 10 Plätzen frei. <span data-zahl data-einmal="Danach kostet die Website 1.490&nbsp;€." data-raten="Danach sind es 12 Raten zu 135&nbsp;€.">Danach kostet die Website 1.490&nbsp;€.</span></p>
         <a class="btn" href="#kontakt">Kostenlose Vorschau anfragen</a>
-        <p class="note">Die Website gehört Ihnen. Bei größeren Aufträgen reicht oft ein einziger zusätzlicher Kunde, damit sie sich bezahlt macht.</p>
-        <p class="note">Wenn Sie lieber vorsichtig starten: Die Hälfte zahlen Sie zum Start, die andere Hälfte erst, wenn Ihre Website online ist.</p>
+        <p class="note">Bei größeren Aufträgen reicht oft ein einziger zusätzlicher Kunde, damit sich die Website bezahlt macht.</p>
+        <p class="note">Alle Preise zzgl. 19 % MwSt. Betriebe, die selbst Mehrwertsteuer berechnen, bekommen sie vom Finanzamt zurück.</p>
       </div>
       <div class="offer__list">
         <h3>Das ist enthalten</h3>
@@ -207,7 +213,7 @@
     <h2>Häufige Fragen</h2>
     <div>
       <details><summary>Was bringt mir eine gute Website?</summary><p>Wer einen größeren Auftrag vergibt, schaut sich vorher meist mehrere Betriebe im Internet an. Ihre Website entscheidet mit, ob er bei Ihnen anfragt. Ein Beispiel: Liegt ein Auftrag bei Ihnen bei 8.000 €, hat sich die Website mit einem einzigen zusätzlichen Kunden bezahlt. Bei jedem weiteren ist sie nur noch ein kleiner Teil davon.</p></details>
-      <details><summary>Wie geht es weiter, wenn mir die Vorschau gefällt?</summary><p><b>1.</b> Sie sagen mir Ihre Wünsche: Aufbau, Farben, Bilder und welche Abschnitte Sie möchten.<br><b>2.</b> Ich schicke Ihnen die Rechnung. Sobald sie bezahlt ist, baue ich Ihre Website nach Ihren Wünschen. Auf Wunsch zahlen Sie die Hälfte zum Start und die andere Hälfte erst, wenn die Website online ist.<br><b>3.</b> Sie bekommen die fertige Website. Gefällt Ihnen etwas nicht, ändere ich es, bis alles passt.<br><b>4.</b> Sobald Sie mir schreiben, dass alles passt, beginnen die 3 Monate kostenlose Pflege. Möchten Sie in dieser Zeit ein Bild oder einen Abschnitt tauschen, mache ich das für Sie. Ob Sie die Pflege danach weiter möchten, entscheiden Sie.</p></details>
+      <details><summary>Wie geht es weiter, wenn mir die Vorschau gefällt?</summary><p><b>1.</b> Sie sagen mir Ihre Wünsche: Aufbau, Farben, Bilder und welche Abschnitte Sie möchten.<br><b>2.</b> Ich schicke Ihnen die Rechnung. Sobald sie bezahlt ist, baue ich Ihre Website nach Ihren Wünschen. Sie können auch in 12 Raten zahlen, dann beginne ich nach der ersten Rate. Oder Sie zahlen die Hälfte zum Start und die andere Hälfte erst, wenn die Website online ist.<br><b>3.</b> Sie bekommen die fertige Website. Gefällt Ihnen etwas nicht, ändere ich es, bis alles passt.<br><b>4.</b> Sobald Sie mir schreiben, dass alles passt, beginnen die 3 Monate kostenlose Pflege. Möchten Sie in dieser Zeit ein Bild oder einen Abschnitt tauschen, mache ich das für Sie. Ob Sie die Pflege danach weiter möchten, entscheiden Sie.</p></details>
       <details><summary>Woher weiß ich, dass ich die Website nach der Zahlung bekomme?</summary><p>Ihre Startseite sehen Sie fertig, bevor Sie etwas zahlen. Sie wissen also schon, was Sie bekommen. Danach erhalten Sie eine Rechnung mit meinem Namen und meiner Anschrift, beides steht auch im Impressum. Die ganze Website ist 7 Tage nach Ihrer Zahlung fertig.</p></details>
       <details><summary>Garantieren Sie mir mehr Kunden?</summary><p>Nein, das kann niemand ehrlich versprechen. Ich verspreche Ihnen, was in meiner Hand liegt: eine Website, die Ihre Arbeit gut zeigt, die wichtigsten Fragen Ihrer Kunden beantwortet und die Anfrage einfach macht. Und Sie zahlen erst, wenn Ihnen die Startseite gefällt.</p></details>
       <details><summary>Wie geht das so schnell?</summary><p>Ich arbeite allein, deshalb gibt es keine langen Abstimmungen. Einen Teil der Arbeit nehmen mir professionelle Werkzeuge ab, auch KI. Aufbau, Texte und Bilder mache und prüfe ich selbst, bevor Sie etwas sehen.</p></details>

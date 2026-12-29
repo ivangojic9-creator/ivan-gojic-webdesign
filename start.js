@@ -142,3 +142,19 @@
     if (b) setze(b.getAttribute('data-set'), true);
   });
 })();
+
+/* Zahlungsart waehlen: einmal oder in 12 Raten */
+(function () {
+  'use strict';
+  var box = document.getElementById('zahl');
+  if (!box) return;
+  var felder = document.querySelectorAll('[data-zahl]'), knoepfe = box.querySelectorAll('button');
+  box.hidden = false;
+  box.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button');
+    if (!b) return;
+    var w = b.getAttribute('data-set');
+    for (var i = 0; i < felder.length; i++) felder[i].textContent = felder[i].getAttribute('data-' + w);
+    for (var k = 0; k < knoepfe.length; k++) knoepfe[k].setAttribute('aria-pressed', String(knoepfe[k] === b));
+  });
+})();
