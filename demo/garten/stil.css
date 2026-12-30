@@ -49,7 +49,7 @@ h2{font-size:clamp(2rem,7.6vw,3.5rem)}
 .held-text{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 var(--rand) 30px}
 .held h1{font-size:clamp(2.45rem,10.6vw,5rem);max-width:11em}
 .held-text p{margin:14px 0 22px;max-width:27em;font-size:17px;color:#d6d9cf}
-.nur-bild .kopf,.nur-bild .held-text,.nur-bild .muster,.nur-bild .b-zeile,.nur-bild .b-licht,.nur-bild .b-dreh,.nur-bild .f-text,.nur-bild .f-strich{display:none}
+.nur-bild .kopf,.nur-bild .held-text,.nur-bild .muster,.nur-bild .b-zeile,.nur-bild .b-bau,.nur-bild .p-preis,.nur-bild .b-licht,.nur-bild .b-dreh,.nur-bild .f-text,.nur-bild .f-strich{display:none}
 .nur-bild .held::after,.nur-bild .f-fest::after{display:none}
 
 /* 2 Planer */
@@ -58,12 +58,24 @@ h2{font-size:clamp(2rem,7.6vw,3.5rem)}
 .p-kopf p{margin-top:12px;color:#4d574f}
 .p-links{position:sticky;top:0;z-index:5}
 .planer .buehne{height:46svh;min-height:290px;max-height:460px}
-.b-zeile{position:absolute;z-index:3;left:12px;top:12px;padding:7px 14px;border-radius:999px;background:rgba(241,237,226,.94);color:var(--tinte);font-weight:600;font-size:15px;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;pointer-events:none}
+.b-zeile{position:absolute;z-index:3;left:12px;bottom:12px;padding:7px 14px;border-radius:999px;background:rgba(241,237,226,.94);color:var(--tinte);font-weight:600;font-size:15px;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;pointer-events:none}
 .b-zeile.da{opacity:1;transform:none}
 .b-licht{position:absolute;z-index:3;right:12px;top:10px;display:flex;padding:3px;border-radius:999px;background:rgba(12,17,14,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .b-licht button{min-height:40px;padding:0 15px;border:0;border-radius:999px;background:none;color:#d6d9cf;font-size:14px;font-weight:500}
 .b-licht button[aria-pressed="true"]{background:var(--creme);color:var(--tinte)}
-.b-dreh{position:absolute;z-index:3;right:12px;bottom:10px;font-size:13px;color:rgba(241,237,226,.72);pointer-events:none;transition:opacity .4s}
+.b-bau{position:absolute;z-index:3;left:12px;top:10px;display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 17px 0 15px;border:0;border-radius:999px;background:rgba(12,17,14,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--creme);font-size:14px;font-weight:500;transition:opacity .3s}
+.b-bau i{width:0;height:0;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.b-bau .lang{display:none}
+.b-bau.laeuft{opacity:.5}
+@media (min-width:520px){.b-bau .lang{display:inline}.b-bau .kurz{display:none}}
+@media (hover:hover){.b-bau:hover{background:rgba(12,17,14,.8)}}
+.p-preis{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:1px 18px;padding:10px var(--rand) 11px;background:var(--wald);color:var(--creme)}
+.pp-zahl{flex:1 0 100%;display:flex;align-items:baseline;gap:9px;white-space:nowrap}
+.pp-zahl span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#d9a37f}
+.pp-zahl b{font-family:var(--titel);font-weight:600;font-size:1.2rem;line-height:1.25;letter-spacing:-.01em}
+.pp-klein{font-size:12px;color:#b9c4bb}
+.nur-ohr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.b-dreh{font-size:12px;color:#b9c4bb;transition:opacity .4s}
 .b-dreh.weg{opacity:0}
 .p-tafel{padding:18px var(--rand) 0;background:var(--creme)}
 .p-reiter{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--linie)}
@@ -84,11 +96,18 @@ h2{font-size:clamp(2rem,7.6vw,3.5rem)}
 .p-wahl .dran small{color:#b9c4bb}
 .p-wahl .dran i{box-shadow:0 0 0 2px var(--wald),0 0 0 3.5px var(--creme)}
 @media (hover:hover){.p-wahl button:not(.dran):hover{border-color:var(--tinte)}}
+@media (max-width:379px){.p-wahl button{padding:10px 8px;gap:8px}.p-wahl b{font-size:14px}.p-wahl i{width:18px;height:18px}}
 .p-fuss{margin-top:16px}
 .p-fuss .knopf{width:100%}
 .p-mass{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:26px;padding-top:18px;border-top:1px solid var(--linie)}
 .p-mass dd{font-family:var(--titel);font-weight:600;font-size:1.35rem;line-height:1.1;white-space:nowrap}
 .p-mass dt{margin-top:3px;font-size:13px;color:#667067}
+.p-rechnung{margin-top:10px;font-size:14px}
+.p-rechnung summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;list-style:none}
+.p-rechnung summary::-webkit-details-marker{display:none}
+.p-rechnung li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:7px 0;border-top:1px solid var(--linie)}
+.p-rechnung li b{flex:none;font-weight:500;text-align:right}
+.p-rechnung p{padding-top:8px;border-top:1px solid var(--linie);font-size:13px;color:#667067}
 .p-klein{margin-top:12px;font-size:13px;color:#667067}
 
 /* 3 Fahrt */
@@ -138,6 +157,20 @@ h2{font-size:clamp(2rem,7.6vw,3.5rem)}
 .s-link{padding:8px;font-size:15px;color:#cfd4c9}
 .schluss .s-fuss{margin-top:44px;font-size:13px;color:#8f9a91}
 
+/* Handy hochkant: Modell oben bis zur Mitte, der Text gleich darunter. Der Einstieg lässt Platz für die Musterzeile. */
+@media (max-width:899px){
+  .held{height:calc(100svh - 50px);min-height:520px}
+}
+@media (max-width:899px) and (max-height:700px){
+  .held h1{font-size:2.15rem}
+  .held-text{padding-bottom:20px}
+  .held-text p{margin:10px 0 16px;font-size:16px}
+}
+@media (max-width:899px) and (max-aspect-ratio:4/5){
+  .film .f-fest::after{height:36%}
+  .film .f-text{top:0}
+  .film .f-karte{bottom:auto;top:calc(43svh + 40vw + 10px)}
+}
 @media (min-width:900px){
   :root{--rand:48px}
   body{font-size:18px}
@@ -150,7 +183,12 @@ h2{font-size:clamp(2rem,7.6vw,3.5rem)}
   .p-kopf{max-width:1400px;margin:0 auto;padding-bottom:40px}
   .p-raster{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(380px,1fr);gap:44px;align-items:start;max-width:1400px;margin:0 auto;padding:0 var(--rand)}
   .p-links{top:24px}
-  .planer .buehne{height:min(74vh,700px);max-height:none;border-radius:22px}
+  .planer .buehne{height:min(70vh,660px);max-height:none;border-radius:22px 22px 0 0}
+  .p-preis{padding:15px 24px 16px;border-radius:0 0 22px 22px}
+  .pp-zahl b{font-size:1.5rem}
+  .pp-zahl span,.pp-klein,.b-dreh{font-size:13px}
+  .b-bau{left:18px;top:16px;font-size:15px}
+  .b-zeile{bottom:16px}
   .p-tafel{padding:0}
   .p-reiter button{min-height:64px;padding:8px 6px 11px}
   .p-reiter span{font-size:16px}
@@ -159,11 +197,14 @@ h2{font-size:clamp(2rem,7.6vw,3.5rem)}
   .p-wahl b{font-size:17px}
   .p-wahl i{width:26px;height:26px}
   .p-fuss .knopf{width:auto}
-  .b-zeile{left:18px;top:18px;font-size:16px}
+  .b-zeile{left:18px;font-size:16px}
   .b-licht{right:18px;top:16px}
-  .b-dreh{right:20px;bottom:16px;font-size:14px}
-  .film .f-fest::after{top:0;height:auto;width:56%;right:auto;background:linear-gradient(to right,rgba(10,14,12,.94) 0%,rgba(10,14,12,.8) 45%,rgba(10,14,12,0) 100%)}
-  .film .f-text{top:0;right:auto;width:min(40%,560px);padding:0}
+  /* Am Computer steht der Text frei links, das Modell hat rechts sein eigenes Feld */
+  .film .f-fest::after{display:none}
+  .film .fahrt .buehne{left:30%;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 9%);mask-image:linear-gradient(to right,transparent 0,#000 9%)}
+  .nur-bild.film .fahrt .buehne{left:0;-webkit-mask-image:none;mask-image:none}
+  .film .f-text{top:0;right:auto;width:30%;padding:0}
+  .f-karte h2,.f-karte h3{font-size:clamp(1.9rem,3.2vw,3rem)}
   .film .f-karte{left:var(--rand);right:0;bottom:auto;top:50%;transform:translateY(calc(-50% + 14px))}
   .film .f-karte.da{transform:translateY(-50%)}
   .f-karte p{font-size:19px}
@@ -181,3 +222,4 @@ h2{font-size:clamp(2rem,7.6vw,3.5rem)}
 .b-ersatz{display:none;position:absolute;z-index:3;left:12px;right:12px;bottom:10px;margin:0;padding:8px 12px;border-radius:10px;background:rgba(12,17,14,.6);color:#d6d9cf;font-size:13px;line-height:1.35}
 .ohne-3d .b-ersatz{display:block}
 .nur-bild .b-ersatz{display:none}
+.nur-bild .f-strich{display:none!important}

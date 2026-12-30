@@ -41,19 +41,24 @@
 <section class="planer" id="planer">
   <div class="p-kopf">
     <h2>Stellen Sie Ihren Garten zusammen.</h2>
-    <p>Vier Entscheidungen. Das Modell baut sofort um.</p>
+    <p>Vier Entscheidungen. Modell und Richtpreis ändern sich sofort.</p>
   </div>
   <div class="p-raster">
     <div class="p-links">
       <div class="buehne" id="b-planer">
-        <picture class="still"><img src="modell-mitte.jpg" width="756" height="666" loading="lazy" alt="Das Gartenmodell von schräg oben"></picture>
+        <picture class="still"><img src="modell-mitte.jpg" width="756" height="630" loading="lazy" alt="Das Gartenmodell von schräg oben"></picture>
         <canvas class="frost" aria-hidden="true"></canvas>
         <p class="b-zeile" id="zeile" aria-live="polite"></p>
+        <button type="button" class="b-bau" id="bau" hidden><i aria-hidden="true"></i><span class="lang">Zusehen, wie er entsteht</span><span class="kurz">Aufbau ansehen</span></button>
         <div class="b-licht" id="licht" role="group" aria-label="Tageszeit" hidden>
           <button type="button" data-ab="0" aria-pressed="true">Tag</button><button type="button" data-ab="1" aria-pressed="false">Abend</button>
         </div>
-        <p class="b-dreh" id="dreh" hidden>Zum Drehen ziehen</p>
         <p class="b-ersatz">Ihr Gerät zeigt das Modell als Standbild. Ihre Auswahl geht trotzdem in die Anfrage.</p>
+      </div>
+      <div class="p-preis">
+        <p class="pp-zahl"><span>Richtpreis</span> <b id="pzahl" aria-hidden="true">etwa 36.000 bis 45.500 €</b><span class="nur-ohr" id="pohr" aria-live="polite"></span></p>
+        <p class="pp-klein">Beispielrechnung, kein Angebot.</p>
+        <p class="b-dreh" id="dreh" hidden>Zum Drehen ziehen</p>
       </div>
     </div>
     <div class="p-tafel" id="tafel">

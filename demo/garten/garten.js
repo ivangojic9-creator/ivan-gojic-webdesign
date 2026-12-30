@@ -150,6 +150,8 @@ window.Garten = function (leinwand) {
     n = new Netz(); r = zufall(11);
     n.flaeche(PLATTE, 0, RASEN, 8); n.rand(PLATTE, -.16, 0, ERDE, 9); n.rand(PLATTE, -.75, -.16, SOCKEL, 13);
     n.flaeche(OBEN, HU, RASEN, 8); n.rand(OBEN, 0, HU - .14, SOCKEL, 13); n.rand(OBEN, HU - .14, HU, ERDE, 9);
+    g.grund = { n: n, sig: "g", wachs: -.75 };
+    n = new Netz();
     var hx0 = -5.3, hx1 = .5, hz0 = -6.1, hz1 = -3.5, yw = HU + 2.7, zm = (hz0 + hz1) / 2, st2 = .95, yf = yw + 1.3 * st2 + .05, ye = yw - .35 * st2 + .05, dz = 1.65;
     n.kiste(hx0, HU, hz0, hx1, yw, hz1, putz, 13);
     [hx0, hx1].forEach(function (x, k) { n.drei([x, yw, hz1], [x, yw, hz0], [x, yw + 1.3 * st2, zm], [k ? 1 : -1, 0, 0], holz, 17); });
@@ -175,19 +177,23 @@ window.Garten = function (leinwand) {
       n.vier([x + 2 * e, y0, z0], [x + 2 * e, y0, z1], [x + 2 * e, y1, z1], [x + 2 * e, y1, z0], [1, 0, 0], glas, 12);
     }
     fensterZ(-4.7, HU + .08, -1.7, HU + 2.3, hz1, 3); fensterZ(-.9, HU + .95, -.1, HU + 2.2, hz1, 1); fensterX(-5.5, HU + .95, -4.2, HU + 2.2, hx1);
+    g.haus = { n: n, sig: "h", wachs: HU + 6, blende: 1 };
+    n = new Netz();
     i = n.a.length; n.baum(5.3, -5.4, 1, r, 0); n.strauch(-6, -2.2, .7, r, 4); n.heb(i, HU);
     n.strauch(-6, 6, .8, r, 0); n.strauch(-5.2, 6.05, .55, r, 1); n.gras(-4.5, 6, r, .6); n.gras(-6.1, 5.1, r, .7); n.gras(5.9, -.5, r, .55);
-    g.grund = { n: n, sig: "g" };
+    g.gruen = { n: n, sig: "n", wachs: 0, dauer: 1.2 };
 
     /* Belag: Terrasse am Haus, Blockstufen, Trittplatten, Sitzplatz */
     n = new Netz();
     n.kiste(-5.6, HU, hz1, 3.4, HU + .05, ZW, sf, 14, { om: sm });
+    n.kiste(-5.6, 0, 1.6, -1.6, .05, 5.4, sf, 14, { om: sm });
+    g.belag = { n: n, sig: "b" + w.stein, kreis: [-1, 0, 10.5], dauer: 1.3 };
+    n = new Netz();
     n.kiste(1.4, 0, ZW, 3.2, HU + .05, ZV, sf, 14);
     for (i = 1; i < 5; i++) n.kiste(1.4, 0, ZV + (i - 1) * .36, 3.2, HU - .18 * i, ZV + i * .36, [sf[0] * .97, sf[1] * .97, sf[2] * .97], 14);
     [[2.3, 1.05], [2.3, 1.8], [2.3, 2.55], [2.2, 3.35], [1.35, 3.5], [.45, 3.5], [-.45, 3.5], [-1.2, 3.5]].forEach(function (p, k) {
       var q = k > 3 ? [.28, .45] : [.45, .28]; n.kiste(p[0] - q[0], 0, p[1] - q[1], p[0] + q[0], .04, p[1] + q[1], sf, 14); });
-    n.kiste(-5.6, 0, 1.6, -1.6, .05, 5.4, sf, 14, { om: sm });
-    g.belag = { n: n, sig: "b" + w.stein, kreis: [-1, 0, 10.5], dauer: 1.3 };
+    g.stufen = { n: n, sig: "s" + w.stein, wachs: 0, dauer: .9 };
 
     /* Möbel und Pergola */
     n = new Netz(); var kis = [.84, .82, .77], y = HU + .05, pz = zufall(5);
@@ -299,7 +305,7 @@ window.Garten = function (leinwand) {
     for (i = 0; i < 6; i++) n.kugel(-5.1 + i * .6, 2.27, 3.5 + (i % 2 ? .5 : -.5), .05, .06, .05, warm, 19, { s: 6, r: 4 });
     [-5, -2.4, .2, 5].forEach(function (x) { n.kiste(x - .09, .6, ZV, x + .09, .66, ZV + .05, warm, 19); });
     [[1.25, .9], [3.35, .9], [1.5, 2.9]].forEach(function (p) { n.saeule(p[0], p[1], 0, .42, .035, .035, 6, dunkel, 0); n.kugel(p[0], .46, p[1], .06, .05, .06, warm, 19, { s: 6, r: 4 }); });
-    g.licht = { n: n, sig: "l" };
+    g.licht = { n: n, sig: "l", kreis: [-1, 1, 11], dauer: .6 };
     lichter.push([-3.6, 2.1, 3.5, 1.7], [-3.2, HU + 1.3, -2.9, 1.3], [2.3, .8, .2, .9], [-3.7, .7, -.45, .7], [.2, .7, -.45, .5]);
     g._licht = lichter;
     return g;
@@ -321,13 +327,14 @@ window.Garten = function (leinwand) {
   var VS = "attribute vec3 aP,aN,aC;attribute float aM;uniform mat4 uVP,uLi;uniform float uG,uB;varying vec3 vP,vN,vC;varying float vM;varying vec4 vS;" +
     "void main(){vec3 p=aP;p.y=uB+(p.y-uB)*uG;vP=p;vN=aN;vC=aC;vM=aM;vS=uLi*vec4(p,1.);gl_Position=uVP*vec4(p,1.);}";
   var VT = "attribute vec3 aP;uniform mat4 uLi;uniform float uG,uB;varying vec3 vP;void main(){vec3 p=aP;p.y=uB+(p.y-uB)*uG;vP=p;gl_Position=uLi*vec4(p,1.);}";
-  var FT = KOPF + "varying vec3 vP;uniform vec3 uK;void main(){if(distance(vP.xz,uK.xy)>uK.z)discard;vec4 e=fract(gl_FragCoord.z*vec4(1.,255.,65025.,16581375.));e-=e.yzww*vec4(1./255.,1./255.,1./255.,0.);gl_FragColor=e;}";
+  var RASTER = "if(uD<1.&&fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))>uD)discard;";
+  var FT = KOPF + "varying vec3 vP;uniform vec3 uK;uniform float uD;void main(){" + RASTER + "if(distance(vP.xz,uK.xy)>uK.z)discard;vec4 e=fract(gl_FragCoord.z*vec4(1.,255.,65025.,16581375.));e-=e.yzww*vec4(1./255.,1./255.,1./255.,0.);gl_FragColor=e;}";
   /* Draufsicht: Farbe und Höhe von oben, für weiche Schatten in Ecken und die Spiegelung im Wasser */
   var VD = "attribute vec3 aP,aC;uniform vec4 uTA;uniform float uG,uB;varying vec3 vP,vC;void main(){vec3 p=aP;p.y=uB+(p.y-uB)*uG;vP=p;vC=aC;gl_Position=vec4((p.xz-uTA.xy)*uTA.zw*2.-1.,1.-(p.y+.8)/3.6,1.);}";
   var FD = KOPF + "varying vec3 vP,vC;uniform vec3 uK;void main(){if(distance(vP.xz,uK.xy)>uK.z)discard;gl_FragColor=vec4(vC,clamp(vP.y/6.,0.,1.));}";
   var FS = KOPF + [
     "varying vec3 vP,vN,vC;varying float vM;varying vec4 vS;",
-    "uniform sampler2D uSch,uTop;uniform vec3 uL,uAuge,uK;uniform vec4 uTA;uniform vec4 uPL[6];uniform float uZeit,uPx,uAb;",
+    "uniform sampler2D uSch,uTop;uniform vec3 uL,uAuge,uK;uniform vec4 uTA;uniform vec4 uPL[6];uniform float uZeit,uPx,uAb,uD;",
     "float h1(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}",
     "float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1.,0.)),f.x),mix(h1(i+vec2(0.,1.)),h1(i+vec2(1.,1.)),f.x),f.y);}",
     "vec2 verband(vec2 uv,vec2 g,float vers,float wild,float fuge,float px){vec2 q=uv/g;float r=floor(q.y);float len=1.+wild*(h1(vec2(r,3.))-.5);",
@@ -343,7 +350,7 @@ window.Garten = function (leinwand) {
     "vec3 himmel(vec3 r){return mix(mix(vec3(.9,.92,.93),vec3(.52,.69,.9),clamp(r.y*1.3,0.,1.)),mix(vec3(.2,.16,.2),vec3(.03,.05,.1),clamp(r.y*1.6,0.,1.)),uAb);}",
     "vec3 spiegel(vec3 p,vec3 r){float t=.12;for(int i=0;i<10;i++){t*=1.45;vec3 q=p+r*t;vec4 o=oben(q.xz);if(o.a*6.>q.y+.04&&q.y<5.5)return o.rgb*(.5+.32*clamp(q.y/2.,0.,1.))*(1.-.78*uAb);}return himmel(r);}",
     "void main(){",
-    " if(distance(vP.xz,uK.xy)>uK.z)discard;",
+    " " + RASTER + "if(distance(vP.xz,uK.xy)>uK.z)discard;",
     " vec3 n=normalize(vN),c=vC;vec3 blick=normalize(uAuge-vP);float px=length(uAuge-vP)*uPx;float nah=clamp(1.5-px/.007,0.,1.);",
     " vec2 uv=abs(n.y)>.6?vP.xz:(abs(n.x)>abs(n.z)?vec2(vP.z,vP.y):vec2(vP.x,vP.y));float glanz=0.,spg=0.;vec3 sp=vec3(0.);vec2 v;",
     " if(vM<.5){}",
@@ -351,7 +358,7 @@ window.Garten = function (leinwand) {
     " else if(vM<2.5){v=verband(uv,vec2(.72,.48),.37,.55,.013,px);c*=.9+.2*v.y;c*=.95+.1*ns(uv*7.);c=mix(c*.62,c,v.x);}",
     " else if(vM<3.5){v=verband(uv,vec2(.6,.6),0.,0.,.011,px);c*=.88+.22*v.y;c*=.92+.14*ns(uv*4.+v.y*20.);c=mix(c*.62,c,v.x);}",
     " else if(vM<4.5){v=verband(uv,vec2(.24,.115),.5,0.,.008,px);c*=.8+.38*v.y;c*=.94+.12*ns(uv*30.);c=mix(vec3(.7,.68,.63),c,v.x);}",
-    " else if(vM<5.5){v=verband(uv,vec2(.46,.15),.5,.9,.012,px);c*=.76+.42*v.y;c*=.92+.16*ns(uv*13.);c=mix(c*.42,c,v.x);}",
+    " else if(vM<5.5){vec2 w=uv;w.y+=.05*(ns(vec2(uv.x*1.9,uv.y*4.))-.5);w.x+=.07*(ns(uv*3.1+5.)-.5);v=verband(w,vec2(.4,.135),.5,1.3,.011,px);c*=.72+.5*v.y;c*=.9+.2*ns(uv*13.);c=mix(c*.4,c,v.x);}",
     " else if(vM<7.5){float t=uZeit;vec2 p=vP.xz;float a=ns(p*2.6+vec2(t*.35,t*.22)),b=ns(p*4.1-vec2(t*.3,t*.41));n=normalize(vec3((a-.5)*.2,1.,(b-.5)*.2));",
     "  float ka=ns(p*8.+t*.3)*ns(p*9.1-t*.26);c+=vec3(.5,.66,.66)*smoothstep(.2,.75,ka)*.13;c=mix(c,c*.35+vec3(.25,.2,.1),uAb*.8);",
     "  sp=spiegel(vP,reflect(-blick,n));spg=.3+.55*pow(1.-max(dot(blick,n),0.),3.);glanz=pow(max(dot(reflect(-uL,normalize(vec3((a-.5)*.5,1.,(b-.5)*.5))),blick),0.),120.)*1.3;}",
@@ -392,9 +399,9 @@ window.Garten = function (leinwand) {
   }
   var pb, pd, pt;
   try {
-    pb = programm(VS, FS, ["uVP", "uLi", "uG", "uB", "uSch", "uTop", "uTA", "uL", "uAuge", "uK", "uZeit", "uPx", "uAb", "uPL"]);
+    pb = programm(VS, FS, ["uVP", "uLi", "uG", "uB", "uSch", "uTop", "uTA", "uL", "uAuge", "uK", "uZeit", "uPx", "uAb", "uPL", "uD"]);
     pd = programm(VD, FD, ["uTA", "uG", "uB", "uK"]);
-    pt = programm(VT, FT, ["uLi", "uG", "uB", "uK"]);
+    pt = programm(VT, FT, ["uLi", "uG", "uB", "uK", "uD"]);
   } catch (e) { return null; }
 
   function ziel(g, filter) {
@@ -415,6 +422,14 @@ window.Garten = function (leinwand) {
 
   /* ---------- Gruppen ---------- */
   var gruppen = {}, schattenAlt = true, PL = new Float32Array(24);
+  /* Aufbau zum Zusehen: Beginn und Dauer je Gruppe in Sekunden */
+  var BAU = { grund: [0, 1], mauer: [.6, .8], haus: [1, 1], belag: [1.6, 1.1], stufen: [2.2, .8], wasser: [2.6, 1.1], moebel: [3.1, .9], gruen: [3.6, 1.2], pflanzen: [3.8, 1.3], licht: [4.8, .6] }, BAUENDE = 5.4, bau = null, takt = 0;
+  function bauzeit(t) { for (var k in gruppen) { var b = BAU[k] || [0, 1]; gruppen[k].t = Math.max(0, Math.min(1, (t - b[0]) / b[1])); } schattenAlt = true; }
+  function entstehe(zeit, halt, fertig) {
+    if (zeit == null) { if (bau) { bau = null; for (var k in gruppen) gruppen[k].t = 1; schattenAlt = true; } }
+    else { bau = { t: zeit, halt: !!halt, fertig: fertig }; bauzeit(zeit); }
+    wecke();
+  }
   function baue(w, sofort) {
     var s = szene(w), k, li = s._licht; delete s._licht;
     for (k = 0; k < 24; k++) PL[k] = li[k >> 2] ? li[k >> 2][k & 3] : (k & 3) === 1 ? -50 : 0;
@@ -424,19 +439,22 @@ window.Garten = function (leinwand) {
       if (a && a.sig === b.sig) continue;
       if (a) gl.deleteBuffer(a.buf);
       var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(b.n.a), gl.STATIC_DRAW);
-      gruppen[k] = { buf: buf, zahl: b.n.a.length / 10, sig: b.sig, wachs: b.wachs, kreis: b.kreis, dauer: b.dauer || 1, t: sofort || still || k === "grund" ? 1 : 0 };
+      gruppen[k] = { buf: buf, zahl: b.n.a.length / 10, sig: b.sig, wachs: b.wachs, blende: b.blende, kreis: b.kreis, dauer: b.dauer || 1, t: sofort || still || k === "grund" || k === "haus" || k === "gruen" || k === "licht" ? 1 : 0 };
       schattenAlt = true;
     }
     wecke();
   }
 
   /* ---------- Kamera ---------- */
-  var ZAHLEN = ["az", "el", "r", "fov", "ab"];
-  var kam = { az: .6, el: .6, r: 9.4, fov: .3, ab: 0, z: [0, .8, 0] }, soll = { az: .6, el: .6, r: 9.4, fov: .3, ab: 0, z: [0, .8, 0] };
-  var hand = 0, handEl = 0, uhr = 0, modus = "held", tempo = 3.2;
+  var ZAHLEN = ["az", "el", "r", "fov", "ab", "vx"];
+  var kam = { az: .6, el: .6, r: 9.4, fov: .3, ab: 0, vx: 0, z: [0, .8, 0] }, soll = { az: .6, el: .6, r: 9.4, fov: .3, ab: 0, vx: 0, z: [0, .8, 0] };
+  var hand = 0, handEl = 0, uhr = 0, modus = "held", uhrM = { held: 0, planer: 0, fahrt: 0 };
+  var seitlich = matchMedia("(min-width:900px)");
+  /* Leichtes Wiegen. Jede Bühne hat ihre eigene Uhr, damit ihr Standbild beim Zurückkommen genau passt. */
+  function wiege() { return still || griff ? 0 : modus === "held" ? Math.sin(uhrM.held * .17) * .42 : modus === "planer" ? Math.sin(uhrM.planer * .3) * .06 : Math.sin(uhrM.fahrt * .22) * .03; }
   function blick(b, sofort) {
     ZAHLEN.forEach(function (x) { if (b[x] != null) soll[x] = b[x]; }); if (b.z) soll.z = b.z.slice();
-    if (!b.halte) { hand = 0; handEl = 0; }
+    if (!b.halte && modus === "planer") { hand = 0; handEl = 0; }
     if (sofort) { ZAHLEN.forEach(function (x) { kam[x] = soll[x]; }); kam.z = soll.z.slice(); }
     wecke();
   }
@@ -460,28 +478,39 @@ window.Garten = function (leinwand) {
   }
   function form(g, p) {
     var t = g.t, aus = 1 - Math.pow(1 - t, 3), feder = 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2);
-    gl.uniform1f(p.uG, g.wachs == null ? 1 : Math.max(.001, feder)); gl.uniform1f(p.uB, g.wachs || 0);
+    /* Das Haus wächst nicht, es blendet weich ein und senkt sich dabei ein Stück ab */
+    if (p.uD) gl.uniform1f(p.uD, g.blende ? Math.min(1, t * 1.5) : 1);
+    gl.uniform1f(p.uG, g.blende ? .9 + .1 * aus : g.wachs == null ? 1 : Math.max(.001, feder)); gl.uniform1f(p.uB, g.wachs || 0);
     if (g.kreis) gl.uniform3f(p.uK, g.kreis[0], g.kreis[1], t >= 1 ? 999 : g.kreis[2] * aus); else gl.uniform3f(p.uK, 0, 0, 999);
   }
+  function da(k) { return gruppen[k].t > 0 || k === "grund"; }
   function zeichne() {
     if (!B) return;
     var k;
     gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
-    if (schattenAlt) {
+    if (schattenAlt && !(bau && !bau.halt && !breit && (takt++ & 1))) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, karte.f); gl.viewport(0, 0, SG, SG); gl.clearColor(1, 1, 1, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.useProgram(pt.p); gl.uniformMatrix4fv(pt.uLi, false, licht);
-      for (k in gruppen) { binde(gruppen[k], true); form(gruppen[k], pt); gl.drawArrays(gl.TRIANGLES, 0, gruppen[k].zahl); }
+      for (k in gruppen) if (da(k)) { binde(gruppen[k], true); form(gruppen[k], pt); gl.drawArrays(gl.TRIANGLES, 0, gruppen[k].zahl); }
       gl.bindFramebuffer(gl.FRAMEBUFFER, drauf.f); gl.viewport(0, 0, TG, TG); gl.clearColor(RASEN[0], RASEN[1], RASEN[2], 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.useProgram(pd.p); gl.uniform4fv(pd.uTA, TA);
-      for (k in gruppen) { binde(gruppen[k]); form(gruppen[k], pd); gl.drawArrays(gl.TRIANGLES, 0, gruppen[k].zahl); }
+      for (k in gruppen) if (da(k)) { binde(gruppen[k]); form(gruppen[k], pd); gl.drawArrays(gl.TRIANGLES, 0, gruppen[k].zahl); }
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     }
     var a = B / H, vx = 0, vy = 0, r = kam.r;
-    if (modus === "held") { if (a > 1.15) { vx = .36; vy = .05; r = 11; } else { vy = a < .8 ? .2 : .1; r = a < .8 ? 10.2 : 9.8; } }
-    else if (modus === "fahrt") { if (a > 1.15) vx = .3; else vy = .16; }
-    var az = kam.az + hand, el = Math.max(.1, Math.min(1.25, kam.el + handEl));
+    if (modus === "held") { if (a > 1.15) { vx = .36; vy = .05; r = 11; } else { vy = a < .8 ? .2 : .1; r = a < .8 ? 10.2 : 9.8; if (a < .8 && buehne.clientHeight < 640) { vy = .3; r = 11; } } }
+
+    var dreh = modus === "planer", az = kam.az + wiege() + (dreh ? hand : 0), el = Math.max(.1, Math.min(1.25, kam.el + (dreh ? handEl : 0)));
     /* Abstand so, dass der Ausschnitt auch im Hochformat passt */
-    var halb = Math.min(kam.fov / 2, Math.atan(Math.tan(kam.fov / 2) * a * (a < .8 && modus !== "planer" ? (modus === "held" ? 1.06 : 1.2) : .96))), ab = r * .8 / Math.sin(halb);
+    var halb = Math.min(kam.fov / 2, Math.atan(Math.tan(kam.fov / 2) * a * (a < .8 && modus !== "planer" && !(modus === "fahrt" && seitlich.matches) ? (modus === "held" ? 1.06 : 1.08) : .96))), ab = r * .8 / Math.sin(halb);
+    if (modus === "fahrt") {
+      /* In der Fahrt ist der ganze Garten immer im Bild: Abstand aus der Breite der Platte beim jeweiligen Drehwinkel */
+      var tg = Math.tan(kam.fov / 2), se = seitlich.matches, hf = !se && a < .8;
+      var wb = 5.8 * (Math.abs(Math.sin(az)) + Math.abs(Math.cos(az))) + 1.05, wh = wb * Math.sin(el) + 2.4;
+      var nah = 6.5 * Math.abs(Math.abs(Math.cos(az)) - Math.abs(Math.sin(az))) * Math.cos(el); /* die breiteste Ecke liegt näher an der Kamera und wirkt größer */
+      ab = (Math.max(wb / ((se ? .98 : .99) * tg * a), wh / ((se ? .94 : hf ? 1 : .6) * tg)) + nah) * kam.r;
+      vx = se ? .09 : 0; vy = se ? 0 : hf ? .14 : .2;
+    }
     var auge = [kam.z[0] + ab * Math.sin(az) * Math.cos(el), kam.z[1] + ab * Math.sin(el), kam.z[2] + ab * Math.cos(az) * Math.cos(el)];
     var vp = mal(sicht(kam.fov, a, Math.max(.3, ab - 14), ab + 30, vx, vy), schau(auge, kam.z, [0, 1, 0]));
     gl.viewport(0, 0, B, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -490,7 +519,7 @@ window.Garten = function (leinwand) {
     gl.uniform1f(pb.uAb, kam.ab); gl.uniform4fv(pb.uPL, PL);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, karte.t); gl.uniform1i(pb.uSch, 0);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, drauf.t); gl.uniform1i(pb.uTop, 1); gl.uniform4fv(pb.uTA, TA); gl.activeTexture(gl.TEXTURE0);
-    for (k in gruppen) { binde(gruppen[k]); form(gruppen[k], pb); gl.drawArrays(gl.TRIANGLES, 0, gruppen[k].zahl); }
+    for (k in gruppen) if (da(k)) { binde(gruppen[k]); form(gruppen[k], pb); gl.drawArrays(gl.TRIANGLES, 0, gruppen[k].zahl); }
     if (abAlt !== kam.ab) { abAlt = kam.ab; buehne.style.setProperty("--ab", kam.ab.toFixed(3)); }
   }
 
@@ -500,13 +529,15 @@ window.Garten = function (leinwand) {
     lauf = 0; if (tot) return; var roh = (z - vorher) / 1000 || .016, dt = Math.min(.05, roh); vorher = z; uhr += dt;
     /* Läuft es zu langsam, wird das Bild etwas gröber gerechnet */
     if (roh < .3 && ++mZahl > 0) { mZeit += roh; if (mZahl >= 40) { leinwand.setAttribute("data-ms", Math.round(mZeit / mZahl * 1000)); if (mZeit / mZahl > .027 && guete > .5) { guete *= .82; mass(); } mZeit = 0; mZahl = 0; } }
-    var k, bewegt = false;
-    for (k in gruppen) { var g = gruppen[k]; if (g.t < 1) { g.t = Math.min(1, g.t + dt / g.dauer); schattenAlt = true; bewegt = true; } }
-    var f = 1 - Math.exp(-dt * tempo);
+    var k, bewegt = false; uhrM[modus] += dt;
+    if (bau) {
+      if (!bau.halt) { bau.t += dt; bauzeit(bau.t); bewegt = true; if (bau.t >= BAUENDE) { var fertig = bau.fertig; bau = null; if (fertig) fertig(); } }
+    } else for (k in gruppen) { var g = gruppen[k]; if (g.t < 1) { g.t = Math.min(1, g.t + dt / g.dauer); schattenAlt = true; bewegt = true; } }
+    /* Beim Aufbau zieht die Kamera langsam, in der Fahrt ruhig, sonst zügig */
+    var f = 1 - Math.exp(-dt * (bau && !bau.halt ? .8 : modus === "fahrt" ? 2.6 : 3.2));
     ZAHLEN.forEach(function (x) { if (Math.abs(soll[x] - kam[x]) > .0005) { kam[x] += (soll[x] - kam[x]) * f; bewegt = true; } });
     for (k = 0; k < 3; k++) if (Math.abs(soll.z[k] - kam.z[k]) > .002) { kam.z[k] += (soll.z[k] - kam.z[k]) * f; bewegt = true; }
-    var wiege = still || griff ? 0 : modus === "held" ? Math.sin(uhr * .17) * .42 : modus === "planer" ? Math.sin(uhr * .3) * .06 : Math.sin(uhr * .25) * .025, merk = kam.az; kam.az += wiege;
-    zeichne(); kam.az = merk; schattenAlt = bewegt && schattenAlt;
+    zeichne(); schattenAlt = bewegt && schattenAlt;
     if (sichtbar && !document.hidden && !(still && !bewegt && !griff)) lauf = requestAnimationFrame(bild);
   }
   function wecke() { if (!lauf && sichtbar && !tot) { vorher = performance.now(); lauf = requestAnimationFrame(bild); } }
@@ -517,7 +548,7 @@ window.Garten = function (leinwand) {
   /* ---------- Drehen mit Finger oder Maus (nur im Planer) ---------- */
   var beiZug = null;
   function los() { griff = null; leinwand.classList.remove("zieht"); }
-  leinwand.addEventListener("pointerdown", function (e) { if (modus !== "planer") return; griff = { x: e.clientX, y: e.clientY, h: hand, e: handEl, id: e.pointerId, maus: e.pointerType === "mouse" }; if (griff.maus) leinwand.setPointerCapture(e.pointerId); leinwand.classList.add("zieht"); wecke(); });
+  leinwand.addEventListener("pointerdown", function (e) { if (modus !== "planer") return; griff = { x: e.clientX, y: e.clientY, h: hand, e: handEl, id: e.pointerId, maus: e.pointerType === "mouse" }; if (beiZug) { beiZug(); beiZug = null; } if (griff.maus) leinwand.setPointerCapture(e.pointerId); leinwand.classList.add("zieht"); wecke(); });
   leinwand.addEventListener("pointermove", function (e) {
     if (!griff || e.pointerId !== griff.id) return;
     hand = griff.h - (e.clientX - griff.x) / buehne.clientWidth * 3.2;
@@ -531,12 +562,24 @@ window.Garten = function (leinwand) {
 
   mass();
   return {
-    baue: baue, blick: blick, groessen: groessen, zeichne: zeichne,
+    baue: baue, blick: blick, groessen: groessen, zeichne: zeichne, entstehe: entstehe,
+    /* Standbild einer anderen Bühne rechnen, so wie sie das Modell gleich zeigen wird. Damit springt beim Wechsel nichts. */
+    probe: function (el, m, frost, b, leer, voll) {
+      if (!B || !el.clientWidth || !el.clientHeight) return;
+      var mb = buehne, mm = modus, mk = {}, ts = null, k;
+      ZAHLEN.forEach(function (x) { mk[x] = kam[x]; if (b[x] != null) kam[x] = b[x]; }); mk.z = kam.z; if (b.z) kam.z = b.z.slice();
+      if (leer || voll) { ts = {}; for (k in gruppen) { ts[k] = gruppen[k].t; gruppen[k].t = 1; } schattenAlt = true; if (leer) bauzeit(0); }
+      buehne = el; modus = m; abAlt = -1; mass(); zeichne();
+      frost.width = B; frost.height = H; frost.getContext("2d").drawImage(leinwand, 0, 0);
+      if (ts) { for (k in ts) gruppen[k].t = ts[k]; schattenAlt = true; }
+      ZAHLEN.forEach(function (x) { kam[x] = mk[x]; }); kam.z = mk.z;
+      buehne = mb; modus = mm; abAlt = -1; mass(); zeichne();
+    },
     /* Leinwand in eine andere Bühne setzen. Vorher bekommt die alte Bühne ein Standbild. */
     zieh: function (neu, m, frost) {
       if (frost && B) { zeichne(); frost.width = B; frost.height = H; frost.getContext("2d").drawImage(leinwand, 0, 0); }
       if (ro) ro.unobserve(buehne);
-      buehne = neu; modus = m; tempo = m === "fahrt" ? 5 : 3.2; hand = 0; handEl = 0; abAlt = -1; neu.appendChild(leinwand);
+      buehne = neu; modus = m; abAlt = -1; neu.appendChild(leinwand);
       if (ro) ro.observe(buehne); mass(); wecke();
     },
     beiZug: function (f) { beiZug = f; }, beiVerlust: function (f) { beiVerlust = f; }
