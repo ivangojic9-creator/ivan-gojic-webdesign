@@ -1,0 +1,223 @@
+@font-face{font-family:"Fraunces";src:url("schrift/fraunces-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Inter";src:url("schrift/inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
+
+:root{
+  --kalk:#f4efe6;       /* Kalkweiß der Innenwände */
+  --stein:#c9a67c;      /* warmer Naturstein */
+  --gruen:#2c4435;      /* Fensterläden */
+  --abend:#172238;      /* Abendhimmel */
+  --licht:#f0b96b;      /* Lampen am Abend */
+  --tinte:#1b1d19;
+  --nacht:#0f110f;
+  --linie:rgba(27,29,25,.16);
+  --mh:28px;
+  --rand:max(clamp(24px,6vw,104px),calc((100vw - 1480px)/2));
+  --serif:"Fraunces","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (max-width:620px){:root{--mh:44px}}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--kalk);color:var(--tinte);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+img,svg,canvas{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.04;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,66px)}
+p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--licht);outline-offset:3px}
+section{scroll-margin-top:var(--mh)}
+.nurleser{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Zeile ganz oben, bleibt stehen */
+.muster{position:fixed;z-index:50;top:0;left:0;right:0;min-height:var(--mh);display:flex;align-items:center;justify-content:center;padding:6px 20px;background:rgba(15,17,15,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:rgba(244,239,230,.86);font-size:11.5px;line-height:1.35;letter-spacing:.01em;text-align:center;text-wrap:balance}
+
+/* Knöpfe */
+.knoepfe{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border:1px solid rgba(244,239,230,.55);border-radius:2px;color:var(--kalk);font-weight:500;font-size:15.5px;letter-spacing:.01em;text-decoration:none;text-align:center;transition:background .25s,color .25s,border-color .25s,transform .15s}
+.knopf:hover{border-color:var(--kalk)}
+.knopf:active{transform:scale(.985)}
+.knopf.voll{background:var(--kalk);border-color:var(--kalk);color:var(--tinte)}
+.knopf.voll:hover{background:#fff;border-color:#fff}
+.knopf.gruen{background:var(--gruen);border-color:var(--gruen);color:var(--kalk)}
+.knopf.gruen:hover{background:#223629;border-color:#223629}
+.knopf.breit{width:100%}
+
+/* 1 Einstieg */
+.einstieg{position:relative;height:100vh;height:100svh;min-height:540px;overflow:hidden;background:var(--nacht);color:var(--kalk);display:flex;flex-direction:column;justify-content:flex-end}
+.e-bild{position:absolute;inset:0}
+.e-bild img{width:100%;height:100%;object-fit:cover;object-position:46% 50%;transform-origin:44% 62%;animation:ruhe 26s ease-in-out infinite alternate;will-change:transform}
+@keyframes ruhe{from{transform:scale(1.002)}to{transform:scale(1.085)}}
+.einstieg::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(12,14,12,.86) 0%,rgba(12,14,12,.5) 32%,rgba(12,14,12,0) 64%),linear-gradient(to bottom,rgba(12,14,12,.42) 0,rgba(12,14,12,0) 150px);pointer-events:none}
+.e-kopf{position:absolute;z-index:2;top:calc(var(--mh) + 20px);left:var(--rand);right:var(--rand);display:flex;justify-content:space-between;align-items:baseline}
+.e-marke{font-family:var(--serif);font-weight:600;font-size:21px;letter-spacing:-.005em}
+.e-kopf a{font-size:14.5px;font-weight:500;text-decoration:none;padding:8px 0;border-bottom:1px solid rgba(244,239,230,.5)}
+.e-text{position:relative;z-index:2;padding:0 var(--rand) max(clamp(34px,6vh,76px),env(safe-area-inset-bottom))}
+.e-ort,.f-nr,.f-m,.plan figcaption,.k-jahr{font-size:12.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase}
+.e-ort{opacity:.82;margin-bottom:14px}
+h1{font-size:clamp(46px,8.6vw,132px);letter-spacing:-.025em;line-height:.96}
+.e-satz{font-size:clamp(18px,1.65vw,23px);line-height:1.4;margin:clamp(14px,1.8vw,24px) 0 clamp(24px,2.6vw,36px);max-width:30em;text-wrap:balance}
+.js .e-text>*{animation:auf .9s cubic-bezier(.2,.7,.2,1) both}
+.js .e-text>:nth-child(2){animation-delay:.08s}.js .e-text>:nth-child(3){animation-delay:.18s}.js .e-text>:nth-child(4){animation-delay:.28s}
+@keyframes auf{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* 2 Rundgang. Ohne Skript: Standbilder untereinander */
+.film{position:relative;background:var(--nacht);color:var(--kalk)}
+.f-bild,.f-schatten,.f-striche,.f-tipp{display:none}
+.f-s{position:relative}
+.f-s+.f-s{margin-top:3px}
+.f-s img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.f-s::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(12,14,12,.8) 0,rgba(12,14,12,.25) 38%,rgba(12,14,12,0) 60%);pointer-events:none}
+.f-t{position:absolute;z-index:2;left:var(--rand);right:var(--rand);bottom:clamp(26px,5vw,64px);max-width:34rem}
+.f-nr{font-variant-numeric:tabular-nums;margin-bottom:14px}
+.f-nr span{opacity:.55}
+.f-t h3{font-size:clamp(38px,5.6vw,88px);letter-spacing:-.02em}
+.f-m{margin-top:16px;color:var(--licht)}
+.f-satz{margin-top:8px;font-size:clamp(17px,1.5vw,21px);line-height:1.4;text-wrap:balance}
+@media (max-width:760px) and (orientation:portrait){.f-s img{aspect-ratio:4/5}}
+
+/* Rundgang als Film: die Bühne bleibt stehen */
+.kino .film{height:640vh;height:640svh}
+.kino .f-buehne{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden}
+.kino .f-bild{display:block;position:absolute;inset:0;width:100%;height:100%}
+.kino .f-schatten{display:block;position:absolute;inset:0;background:linear-gradient(to top,rgba(10,12,10,.8) 0,rgba(10,12,10,.3) 30%,rgba(10,12,10,0) 54%),linear-gradient(to bottom,rgba(10,12,10,.3) 0,rgba(10,12,10,0) 120px);pointer-events:none}
+.kino .f-s{position:absolute;inset:0;margin:0;pointer-events:none}
+.kino .f-s img,.kino .f-s::after{display:none}
+.kino .f-t{bottom:calc(max(26px,env(safe-area-inset-bottom)) + 44px);opacity:0;transform:translateY(16px);transition:opacity .45s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.kino .f-s.an .f-t{opacity:1;transform:none;transition-delay:.12s}
+.kino .f-striche{display:flex;gap:8px;position:absolute;z-index:3;left:var(--rand);right:var(--rand);bottom:max(14px,env(safe-area-inset-bottom))}
+.f-striche button{flex:1;max-width:72px;height:32px;display:flex;align-items:center}
+.f-striche button::before,.f-striche i{content:"";display:block;height:2px;border-radius:1px}
+.f-striche button{position:relative}
+.f-striche button::before{width:100%;background:rgba(244,239,230,.3)}
+.f-striche i{position:absolute;left:0;right:0;top:15px;background:var(--kalk);transform:scaleX(0);transform-origin:0 50%}
+.kino .f-tipp{display:flex;align-items:center;gap:12px;position:absolute;z-index:3;right:var(--rand);bottom:max(20px,env(safe-area-inset-bottom));font-size:12.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;transition:opacity .5s}
+.f-tipp i{width:1px;height:34px;background:linear-gradient(var(--kalk),var(--kalk)) 0 0/100% 40% no-repeat rgba(244,239,230,.3);animation:tipp 2.2s ease-in-out infinite}
+@keyframes tipp{from{background-position:0 -20px}to{background-position:0 40px}}
+.f-tipp.weg{opacity:0}
+@media (max-width:760px){
+  .f-striche button{max-width:none}
+  .kino .f-tipp{bottom:auto;top:calc(var(--mh) + 18px)}
+}
+
+/* 3 Passen wir alle rein? */
+.platz{background:var(--abend);color:var(--kalk);padding:clamp(72px,8vw,124px) var(--rand) clamp(56px,6vw,96px)}
+.p-kopf{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px 48px;margin-bottom:clamp(32px,3.6vw,56px)}
+.p-zahl{display:flex;align-items:center;gap:22px}
+.p-zahl button,.stufe button{width:52px;height:52px;border:1px solid rgba(244,239,230,.4);border-radius:50%;font-size:22px;line-height:1;display:grid;place-items:center;transition:background .2s,border-color .2s,opacity .2s}
+.p-zahl button:hover{border-color:var(--kalk)}
+.p-zahl button:disabled,.stufe button:disabled{opacity:.28;cursor:default}
+.p-zahl p{display:flex;align-items:baseline;gap:10px;min-width:118px;justify-content:center}
+.p-zahl output{font-family:var(--serif);font-weight:600;font-size:56px;line-height:1;font-variant-numeric:tabular-nums}
+.p-zahl span{font-size:15px;opacity:.75}
+.p-plaene{display:grid;grid-template-columns:repeat(2,minmax(0,min(35vw,580px)));justify-content:space-between;gap:clamp(28px,5vw,88px);align-items:start}
+.plan figcaption{opacity:.6;margin-bottom:16px}
+.plan svg{width:100%;height:auto;overflow:visible}
+.plan svg *{vector-effect:non-scaling-stroke}
+.wand{fill:none;stroke:rgba(244,239,230,.92);stroke-width:1.6;stroke-linecap:square}
+.fein{fill:none;stroke:rgba(244,239,230,.4);stroke-width:1}
+.luecke{fill:none;stroke:var(--abend);stroke-width:4}
+.raum{fill:#57442f;fill-opacity:0;transition:fill-opacity .6s ease}
+.raum.an{fill-opacity:1}
+.bett rect{fill:none;stroke:rgba(244,239,230,.5);stroke-width:1;transition:fill .5s ease,stroke .5s ease}
+.bett .kissen{stroke:rgba(244,239,230,.32)}
+.bett.an rect{fill:var(--licht);stroke:var(--licht)}
+.bett.an .kissen{fill:#fbe3bd;stroke:#fbe3bd}
+.schrift text{fill:rgba(244,239,230,.62);font:500 3.5px var(--sans);letter-spacing:.06em;transition:fill .5s}
+.p-antwort{margin-top:clamp(32px,4.4vw,64px)}
+.p-satz{font-family:var(--serif);font-weight:600;font-size:clamp(24px,2.5vw,36px);line-height:1.16;letter-spacing:-.01em;margin-bottom:28px;min-height:2.32em;text-wrap:balance}
+
+/* 4 Tatsachen */
+.zahlen{background:var(--abend);color:var(--kalk);padding:0 var(--rand) clamp(64px,8vw,120px)}
+.zahlen ul{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 36px;border-top:1px solid rgba(244,239,230,.2);padding-top:clamp(28px,3.4vw,48px);font-size:15px;color:rgba(244,239,230,.75)}
+.zahlen b{font-family:var(--serif);font-weight:600;font-size:clamp(30px,3.3vw,48px);line-height:1;letter-spacing:-.015em;color:var(--kalk);margin-right:.18em}
+
+/* 5 Anfrage */
+.anfrage{padding:clamp(76px,10vw,150px) var(--rand) clamp(76px,10vw,150px)}
+.a-kopf{margin-bottom:clamp(32px,4.4vw,64px)}
+.a-kopf p{margin-top:16px;font-size:clamp(17px,1.5vw,20px);color:rgba(27,29,25,.72)}
+.a-raster{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,88px);align-items:start}
+.k-jahr{color:rgba(27,29,25,.55);margin-bottom:14px}
+.k-monate{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:20px}
+.k-monate button{min-height:46px;border:1px solid var(--linie);border-radius:2px;font-size:15px;font-weight:500;transition:background .2s,color .2s,border-color .2s}
+.k-monate button:hover{border-color:var(--tinte)}
+.k-monate button.an{background:var(--tinte);border-color:var(--tinte);color:var(--kalk)}
+.k-monate button:disabled{opacity:.3;cursor:default;border-color:var(--linie)}
+.k-blatt{background:#fbf8f2;border:1px solid var(--linie);border-radius:2px;padding:clamp(14px,2vw,28px)}
+.k-kopf{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.k-kopf p{font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:-.01em}
+.pfeil{width:46px;height:46px;border:1px solid var(--linie);border-radius:50%;font-size:17px;display:grid;place-items:center;transition:border-color .2s,opacity .2s}
+.pfeil:hover{border-color:var(--tinte)}
+.pfeil:disabled{opacity:.25;cursor:default}
+.k-wt,.k-tage{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.k-wt span{text-align:center;font-size:12.5px;font-weight:500;letter-spacing:.08em;color:rgba(27,29,25,.5);padding:8px 0}
+.k-tage button{min-height:46px;aspect-ratio:1.18;font-size:16px;font-variant-numeric:tabular-nums;border-radius:2px;transition:background .15s,color .15s}
+.k-tage button:hover{background:rgba(44,68,53,.1)}
+.k-tage .aus{color:rgba(27,29,25,.25);pointer-events:none}
+.k-tage .belegt{color:rgba(27,29,25,.34);text-decoration:line-through;background:rgba(27,29,25,.06)}
+.k-tage .zw,.k-tage .zw:hover{background:rgba(44,68,53,.2);color:var(--tinte);text-decoration:none}
+.k-tage .an,.k-tage .ab,.k-tage .an:hover,.k-tage .ab:hover{background:var(--gruen);color:var(--kalk);font-weight:600;text-decoration:none}
+.k-stand{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:13.5px;color:rgba(27,29,25,.6)}
+.k-stand i{width:16px;height:16px;border-radius:2px;background:rgba(27,29,25,.12);flex:none}
+.karte{position:sticky;top:calc(var(--mh) + 28px);border-top:2px solid var(--tinte);padding-top:26px}
+.k-zeile{font-family:var(--serif);font-weight:600;font-size:clamp(25px,2.4vw,34px);line-height:1.14;letter-spacing:-.01em;text-wrap:balance}
+.k-zeile.ruf{animation:ruf .5s ease}
+@keyframes ruf{30%{transform:translateX(6px)}60%{transform:translateX(-4px)}}
+.k-preis{margin-top:14px;font-size:16.5px;color:rgba(27,29,25,.74);min-height:3.1em}
+.k-preis b{color:var(--tinte);font-weight:600}
+.zeile{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--linie);border-bottom:1px solid var(--linie);padding:14px 0;margin:22px 0 26px;font-size:17px}
+.stufe{display:flex;align-items:center;gap:14px}
+.stufe button{width:46px;height:46px;border-color:var(--linie);font-size:20px}
+.stufe button:hover{border-color:var(--tinte)}
+.stufe output{min-width:1.4em;text-align:center;font-weight:600;font-size:19px;font-variant-numeric:tabular-nums}
+.nachricht{margin-top:22px;background:#fbf8f2;border:1px solid var(--linie);border-radius:2px;padding:22px 22px 20px;animation:auf .5s cubic-bezier(.2,.7,.2,1)}
+.n-hinweis{font-weight:600;color:var(--gruen);margin-bottom:14px}
+.n-text{white-space:pre-line;font-size:16px;line-height:1.55}
+.n-klein{margin-top:16px;padding-top:14px;border-top:1px solid var(--linie);font-size:13.5px;color:rgba(27,29,25,.6)}
+
+/* 6 Schluss */
+.schluss{background:var(--gruen);color:var(--kalk);padding:clamp(84px,11vw,170px) var(--rand) clamp(40px,5vw,64px)}
+.schluss h2{max-width:17em}
+.schluss>p{margin-top:22px;font-size:clamp(18px,1.6vw,22px);max-width:30em;color:rgba(244,239,230,.86)}
+.schluss .knoepfe{margin-top:36px;gap:16px 32px}
+.s-link{font-weight:500;text-decoration:none;padding:8px 0;border-bottom:1px solid rgba(244,239,230,.5)}
+.s-link:hover{border-bottom-color:var(--kalk)}
+.schluss .s-fuss{margin-top:clamp(64px,9vw,130px);padding-top:20px;border-top:1px solid rgba(244,239,230,.18);font-size:13px;color:rgba(244,239,230,.55);max-width:none}
+
+/* Schmal */
+@media (max-width:900px){
+  .p-plaene,.a-raster{grid-template-columns:minmax(0,1fr)}
+  .karte{position:static}
+}
+@media (max-width:760px){
+  .knopf{padding:0 22px}
+  .p-kopf{flex-direction:column;align-items:flex-start;margin-bottom:28px}
+  .p-plaene{display:flex;flex-direction:column-reverse;gap:30px}
+  .p-og{display:flex;flex-direction:column}
+  .p-og figcaption{order:1}.p-og .p-antwort{order:0;margin:0 0 26px}.p-og svg{order:2}
+  .p-satz{font-size:23px;margin-bottom:20px;min-height:2.32em}
+  .plan-rahmen{aspect-ratio:160/124;overflow:hidden}
+  .schrift text{font-size:5.4px;letter-spacing:.02em}
+  .zahlen ul{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px}
+  .zahlen li:last-child{grid-column:1/-1}
+  .k-monate{grid-template-columns:repeat(4,1fr)}
+  .k-blatt{margin:0 calc(var(--rand)*-.5);padding:14px 10px 16px}
+  .k-tage button{aspect-ratio:auto;min-height:46px}
+  .e-kopf a{display:none}
+}
+@media (max-width:760px) and (orientation:portrait){
+  .einstieg::after{background:linear-gradient(to top,rgba(12,14,12,.9) 0%,rgba(12,14,12,.62) 36%,rgba(12,14,12,0) 70%),linear-gradient(to bottom,rgba(12,14,12,.42) 0,rgba(12,14,12,0) 150px)}
+  .e-bild img{object-position:56% 50%}
+}
+@media (max-width:400px){
+  .einstieg .knopf{flex:1 1 100%}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .e-bild img,.js .e-text>*,.f-tipp i,.nachricht{animation:none}
+  *{transition-duration:.01s !important}
+}
