@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="de" class="kein-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Schreinerei Ulmbrecht. Muster von Ivan Gojic Webdesign</title>
+<meta name="description" content="Muster von Ivan Gojic Webdesign: eine Website für eine Schreinerei mit einem Einbauschrank in 3D, den der Besucher selbst plant und dabei einen Richtpreis sieht. Diesen Betrieb gibt es nicht.">
+<meta name="theme-color" content="#f3eee4">
+<link rel="icon" href="data:,">
+<link rel="preload" href="schrift/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body>
+
+<p class="muster">Muster von Ivan Gojic Webdesign. Diesen Betrieb gibt es nicht.</p>
+
+<main>
+
+<!-- 1 Einstieg -->
+<section class="held" id="oben">
+  <header class="kopf">
+    <a class="marke" href="#oben"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3.5" y="3.5" width="21" height="21" rx="2"/><path d="M14 3.5v21M9.5 12v4M18.5 12v4"/></svg>Ulmbrecht <span>Schreinerei</span></a>
+    <a class="kopf-link" href="#anfrage">Anfrage</a>
+  </header>
+  <div class="held-text">
+    <p class="vertrauen"><span class="sterne" aria-hidden="true"><svg viewBox="0 0 90 16"><path id="st" d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z"/><use href="#st" x="18"/><use href="#st" x="36"/><use href="#st" x="54"/><use href="#st" x="72"/></svg></span><span><b>4,9</b> aus 87 Bewertungen <i>(Beispiel)</i></span></p>
+    <h1>Ihr Einbauschrank, bevor wir das erste Brett schneiden.</h1>
+    <p class="satz">Die Schreinerei Ulmbrecht baut Schränke und Möbel nach Maß in Lindenroith und Umgebung.</p>
+    <div class="knoepfe">
+      <a class="knopf dunkel" href="#planer">Schrank planen</a>
+      <a class="knopf rand" href="#anfrage">Aufmaß anfragen</a>
+    </div>
+  </div>
+  <div class="buehne" id="b-held">
+    <picture class="still"><img src="modell.jpg" width="1600" height="1100" alt="Modell eines hellen Raums mit Holzboden und Fenster. An der Rückwand steht ein Einbauschrank aus Eiche mit fünf Türen." fetchpriority="high"></picture>
+    <canvas class="frost" aria-hidden="true"></canvas>
+  </div>
+</section>
+
+<!-- 2 Planer -->
+<section class="planer" id="planer">
+  <div class="p-kopf">
+    <h2>Planen Sie Ihren Schrank. Sehen Sie den Richtpreis.</h2>
+    <p>Vier Angaben genügen. Schrank und Preis ändern sich sofort.</p>
+  </div>
+  <div class="p-raster">
+    <div class="p-links">
+      <div class="buehne" id="b-planer">
+        <picture class="still"><img src="modell.jpg" width="1600" height="1100" loading="lazy" alt="Der Einbauschrank im Modell, von vorn"></picture>
+        <canvas class="frost" aria-hidden="true"></canvas>
+        <div class="b-knoepfe" id="bknoepfe" hidden>
+          <button type="button" class="pille" id="tueren" aria-pressed="false">Türen öffnen</button>
+          <button type="button" class="pille leise" id="aufbau">Aufbau ansehen</button>
+        </div>
+        <p class="b-dreh" id="dreh" hidden>Zum Drehen ziehen</p>
+        <p class="b-ersatz">Ihr Gerät zeigt das Modell als Standbild. Ihre Auswahl und der Richtpreis stimmen trotzdem.</p>
+      </div>
+    </div>
+    <div class="p-tafel" id="tafel">
+      <div class="feld">
+        <label class="f-name" for="breite">Breite <output id="breite-zahl" for="breite">300 cm</output></label>
+        <input type="range" id="breite" min="120" max="360" step="10" value="300" aria-describedby="breite-hilfe">
+        <p class="f-hilfe" id="breite-hilfe"><span>120 cm</span><span id="tueren-zahl">5 Türen</span><span>360 cm</span></p>
+      </div>
+      <fieldset class="feld">
+        <legend class="f-name">Raum</legend>
+        <div class="kacheln drei">
+          <label><input type="radio" name="raum" value="gerade" checked><span><svg viewBox="0 0 48 34" aria-hidden="true"><path d="M5 30V5h38v25"/><path d="M14 30V9h29" class="voll"/></svg>Gerade Wand</span></label>
+          <label><input type="radio" name="raum" value="links"><span><svg viewBox="0 0 48 34" aria-hidden="true"><path d="M5 30V19L20 5h23v25"/><path d="M8 30V20L19 9h24v21" class="voll"/></svg>Schräge links</span></label>
+          <label><input type="radio" name="raum" value="rechts"><span><svg viewBox="0 0 48 34" aria-hidden="true"><path d="M43 30V19L28 5H5v25"/><path d="M40 30V20L29 9H5v21" class="voll"/></svg>Schräge rechts</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="feld">
+        <legend class="f-name">Holz und Oberfläche</legend>
+        <div class="kacheln zwei">
+          <label><input type="radio" name="holz" value="eiche" checked><span><i class="probe eiche"></i>Eiche, geölt</span></label>
+          <label><input type="radio" name="holz" value="nuss"><span><i class="probe nuss"></i>Nussbaum</span></label>
+          <label><input type="radio" name="holz" value="esche"><span><i class="probe esche"></i>Esche, weiß geölt</span></label>
+          <label><input type="radio" name="holz" value="lack"><span><i class="probe lack"></i>Lack matt, Salbei</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="feld">
+        <legend class="f-name">Front</legend>
+        <div class="kacheln drei">
+          <label><input type="radio" name="front" value="griff" checked><span><svg viewBox="0 0 48 34" aria-hidden="true"><rect x="9" y="4" width="30" height="26" rx="1"/><path d="M24 4v26M20.5 14v6M27.5 14v6"/></svg>Mit Griff</span></label>
+          <label><input type="radio" name="front" value="grifflos"><span><svg viewBox="0 0 48 34" aria-hidden="true"><rect x="9" y="4" width="30" height="26" rx="1"/><path d="M24 4v26"/></svg>Grifflos</span></label>
+          <label><input type="radio" name="front" value="regal"><span><svg viewBox="0 0 48 34" aria-hidden="true"><rect x="9" y="4" width="30" height="26" rx="1"/><path d="M19 4v26M29 4v26M9 12.5h10M9 21h10M32.5 14v6"/></svg>Mit Regalfeld</span></label>
+        </div>
+      </fieldset>
+
+      <div class="preis" id="preis" aria-live="polite">
+        <p class="pr-name">Richtpreis</p>
+        <p class="pr-zahl"><span id="von">10.400</span> bis <span id="bis">12.500</span> €</p>
+        <p class="pr-klein">Beispielrechnung, kein Angebot. Den festen Preis nennen wir nach dem Aufmaß.</p>
+        <dl class="pr-daten">
+          <div><dt>Maße</dt><dd id="masse">300 × 240 × 62 cm</dd></div>
+          <div><dt>Bauzeit</dt><dd id="bauzeit">rund 6 Wochen, Einbau in 2 Tagen</dd></div>
+        </dl>
+        <details class="pr-wie">
+          <summary>So ist gerechnet</summary>
+          <ul id="posten"><li><span>Die Rechnung erscheint, sobald die Seite geladen ist.</span></li></ul>
+          <p>Alle Sätze sind Beispielwerte. Die Spanne reicht von 7 % unter bis 12 % über der Summe.</p>
+        </details>
+        <a class="knopf dunkel breit" href="#anfrage">Mit dieser Auswahl anfragen</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 Ablauf -->
+<section class="ablauf" id="ablauf">
+  <h2>So läuft es ab.</h2>
+  <ol>
+    <li>
+      <figure><img src="schritt-1.jpg" width="900" height="560" loading="lazy" alt="Der leere Raum im Modell, mit Maßlinien an der Rückwand">
+        <svg viewBox="0 0 900 560" aria-hidden="true"><path d="M382 150H754M382 136v28M754 136v28M690 104V408M676 104h28M676 408h28"/><rect x="496" y="128" width="100" height="44" rx="6"/><text x="546" y="161">300</text><rect x="640" y="250" width="100" height="44" rx="6"/><text x="690" y="283">250</text></svg>
+      </figure>
+      <h3><span>1</span>Aufmaß</h3>
+      <p>Wir messen bei Ihnen zu Hause, auch die schiefen Wände.</p>
+    </li>
+    <li>
+      <figure><img src="schritt-2.jpg" width="900" height="560" loading="lazy" alt="Der Schrank im Modell ohne Türen, mit Böden, Kleiderstange und Schubkästen"></figure>
+      <h3><span>2</span>Werkstatt</h3>
+      <p>Wir bauen Ihren Schrank in Lindenroith, Stück für Stück.</p>
+    </li>
+    <li>
+      <figure><img src="schritt-3.jpg" width="900" height="560" loading="lazy" alt="Der fertige Schrank im Modell, Türen geschlossen"></figure>
+      <h3><span>3</span>Einbau</h3>
+      <p>Wir bauen ein, richten die Türen aus und räumen auf.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- 4 Tatsachen -->
+<section class="tatsachen">
+  <ul>
+    <li><b>1988</b><span>Werkstatt gegründet</span></li>
+    <li><b>7</b><span>Leute, zwei davon Meister</span></li>
+    <li><b>40 km</b><span>rund um Lindenroith</span></li>
+    <li><b>1</b><span>Ansprechpartner bis zum Einbau</span></li>
+  </ul>
+  <p>Angaben als Beispiel.</p>
+</section>
+
+<!-- 5 Anfrage -->
+<section class="anfrage" id="anfrage">
+  <div class="a-raster">
+    <div class="a-links">
+      <h2>Ihre Planung als Anfrage.</h2>
+      <p>Die Nachricht ist schon geschrieben. Es fehlen nur Name und Telefonnummer.</p>
+    </div>
+    <div class="a-brief">
+      <p class="a-text" id="atext">Guten Tag, ich habe auf Ihrer Website einen Einbauschrank geplant und bitte um einen Termin zum Aufmaß.</p>
+      <ul class="a-liste" id="aliste">
+        <li><span>Maße</span><b>300 × 240 × 62 cm</b></li>
+        <li><span>Raum</span><b>Gerade Wand</b></li>
+        <li><span>Oberfläche</span><b>Eiche, geölt</b></li>
+        <li><span>Front</span><b>5 Drehtüren mit Griff</b></li>
+        <li><span>Richtpreis</span><b>10.400 bis 12.500 €</b></li>
+      </ul>
+      <div class="a-felder">
+        <label>Name<input type="text" id="aname" autocomplete="name" enterkeyhint="next"></label>
+        <label>Telefon<input type="tel" id="atel" autocomplete="tel" inputmode="tel" enterkeyhint="done"></label>
+      </div>
+      <button type="button" class="knopf dunkel breit" id="senden">Rückruf anfragen</button>
+      <p class="a-hinweis" id="ahinweis" role="status" hidden>Dies ist ein Muster. Es wurde nichts gesendet. Auf Ihrer Website kommt diese Nachricht direkt bei Ihnen an.</p>
+      <noscript><p class="a-hinweis">Dies ist ein Muster. Es wird nichts gesendet.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<!-- 6 Schluss -->
+<section class="schluss" id="muster">
+  <h2>Diese Seite ist ein Muster von Ivan Gojic Webdesign.</h2>
+  <p>Den Betrieb gibt es nicht. So kann die Website für Ihre Schreinerei aussehen, mit Ihren Möbeln, Ihren Hölzern und Ihren Preisen.</p>
+  <div class="s-knoepfe">
+    <a class="knopf hell" href="mailto:gojicweb@gmail.com?subject=Vorschau%20f%C3%BCr%20meinen%20Betrieb&amp;body=Guten%20Tag%20Herr%20Gojic%2C%0D%0A%0D%0Aich%20habe%20das%20Muster%20mit%20dem%20Schrank%20in%203D%20gesehen%20und%20h%C3%A4tte%20gern%20eine%20Vorschau%20f%C3%BCr%20meinen%20Betrieb.%0D%0A%0D%0ABetrieb%3A%20%0D%0AOrt%3A%20%0D%0AHeutige%20Website%2C%20falls%20vorhanden%3A%20%0D%0A%0D%0AMit%20freundlichen%20Gr%C3%BC%C3%9Fen%0D%0A">Vorschau für meinen Betrieb anfragen</a>
+    <a class="s-link" href="https://ivangojic.com/web" rel="noopener">ivangojic.com/web</a>
+  </div>
+  <p class="s-fuss">Betrieb, Ort, Bewertungen, Zahlen und Preise sind Beispiele. Alle Bilder stammen aus dem 3D-Modell dieser Seite.</p>
+</section>
+
+</main>
+
+<div class="leiste" id="leiste" hidden>
+  <p><span>Richtpreis</span><b id="leiste-preis">10.400 bis 12.500 €</b></p>
+  <a class="knopf dunkel" href="#anfrage">Anfragen</a>
+</div>
+
+<script src="schrank.js"></script>
+<script src="seite.js"></script>
+</body>
+</html>
